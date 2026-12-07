@@ -1,0 +1,204 @@
+.bento-sec {
+  background: var(--sage-300, #C9D8C5);
+  padding-top: 120px;
+  padding-bottom: 86px;
+}
+
+.bento-head {
+  margin-bottom: 103px;
+}
+
+.bento-h2 {
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: minmax(0, 317fr) minmax(0, 329fr) minmax(0, 318fr) minmax(0, 317fr);
+  gap: 16px;
+  justify-content: space-between;
+  grid-template-rows: 336px 294px 367px 295px;
+  grid-template-areas:
+    "s1 lg vd vd"
+    "q1 q1 s2 s3"
+    "q1 q1 q2 q2"
+    "s4 s4 q2 q2";
+}
+
+.bento__stat {
+  background: #000000;
+  color: #DDF5D2;
+  padding: 33px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento-s1 { grid-area: s1; }
+.bento-s2 { grid-area: s2; }
+.bento-s3 { grid-area: s3; }
+.bento-s4 { grid-area: s4; }
+
+.bento-logo-slot {
+  grid-area: lg;
+  background: #EEF9E6;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.bento-logo-img {
+  width: 86%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.bento-video-slot {
+  grid-area: vd;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #4a4a46;
+}
+
+.bento-video-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bento__v {
+  font: 600 70px/1 'PolySans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.bento__l {
+  font: 600 17px/1.25 'PolySans', sans-serif;
+  margin-top: 18px;
+}
+
+.bento__q {
+  color: #fff;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  border-radius: 6px;
+}
+
+.bento-q1 {
+  background: var(--black, #000A1B);
+  grid-area: q1;
+}
+
+.bento-q2 {
+  background: var(--teal-800, #0D7262);
+  grid-area: q2;
+}
+
+.bento__qt {
+  font: 500 28.8px/1.2 'PolySans', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.bento__play {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 72px;
+  height: 72px;
+  border: 0;
+  border-radius: 8px;
+  background: #B2DD9B;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.bento-play-icon {
+  display: block;
+  width: 28px;
+  height: 32px;
+  margin-left: 5px;
+  background: #000A1B;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border-radius: 2px;
+}
+
+/* Modal styles */
+.bento-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(4, 35, 27, .72);
+  backdrop-filter: blur(8px);
+}
+
+.bento-modal-content {
+  position: relative;
+  box-sizing: border-box;
+  width: min(1100px, 100%);
+  aspect-ratio: 16 / 10;
+  max-height: calc(100vh - 48px);
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 32px;
+  color: #fff;
+}
+
+.bento-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 2px;
+  background: #000A1B;
+  color: #B9E4A5;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.bento-modal-title {
+  font: 700 clamp(40px, 4vw, 64px)/1 'PolySans', sans-serif;
+  color: #fff;
+}
+
+.bento-modal-desc {
+  max-width: 520px;
+  font: 400 clamp(18px, 1.6vw, 26px)/1.3 'PolySans', sans-serif;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "s1"
+      "lg"
+      "vd"
+      "q1"
+      "s2"
+      "s3"
+      "q2"
+      "s4";
+  }
+}

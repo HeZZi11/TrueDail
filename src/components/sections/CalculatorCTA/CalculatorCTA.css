@@ -1,0 +1,79 @@
+.cx-cta {
+  padding: clamp(28px, 3.306vw, 56px) 0 clamp(98px, 11.57vw, 196px);
+}
+
+.cx-cta-container {
+  display: grid;
+  grid-template-columns: minmax(0, 560fr) minmax(0, 440fr);
+  justify-content: stretch;
+  gap: clamp(70px, 8.264vw, 140px);
+  align-items: start;
+}
+
+.cx-cta .cx-eb {
+  font-size: clamp(11px, 1.074vw, 18.2px);
+  letter-spacing: .1em;
+}
+
+.cx-cta .cx-btn {
+  height: clamp(23.8px, 2.81vw, 47.6px);
+  padding: 0 clamp(11px, 0.992vw, 16.8px);
+  font-size: clamp(11px, 0.909vw, 15.4px);
+  letter-spacing: .08em;
+  border-radius: 2px;
+}
+
+.cx-cta__t {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(7px, 0.826vw, 14px);
+  padding-top: 0;
+}
+
+.cx-cta h2.cx-h2 {
+  font-family: 'PolySans', sans-serif !important;
+  font-size: 48px !important;
+  line-height: 48px !important;
+  color: #1a1a1a !important;
+}
+
+.cx-cta p.cx-cta__p {
+  font-family: 'Untitled Sans', 'Untitled Serif', Georgia, serif !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+  color: #000A1B !important;
+  max-width: 616px;
+  margin: 33.6px 0 22.4px !important;
+}
+
+.cx-cta span.cx-eb {
+  font-family: 'PolySans', sans-serif !important;
+  font-size: 14px !important;
+}
+
+.cx-cta a.cx-btn {
+  font-family: 'PolySans', sans-serif !important;
+  font-size: 12px !important;
+}
+
+.cx-cta-img-wrap {
+  justify-self: start;
+  width: 100%;
+  max-width: none;
+}
+
+.cx-cta-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1100px) {
+  .cx-cta-container {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+

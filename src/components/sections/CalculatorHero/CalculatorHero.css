@@ -1,0 +1,70 @@
+.cx-hero {
+  background: #DDF5D2;
+}
+
+.cx-hero-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.cx-eb {
+  font: 500 14px/1 'PolySans', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000A1B;
+}
+
+.cx-h1 {
+  margin: 16px 0 20px;
+  font: 500 72px/1.05 'PolySans', sans-serif;
+  letter-spacing: -0.03em;
+  color: #000A1B;
+}
+
+.cx-lead {
+  font: 400 24px/1.3 'PolySans', sans-serif;
+  color: #000A1B;
+  margin: 0 0 32px;
+}
+
+.cx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  background: #000A1B;
+  color: #fff;
+  border-radius: 4px;
+  font: 500 12px/1 'PolySans', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+
+.cx-hero-img-wrap {
+  justify-self: end;
+  width: 100%;
+  max-width: none;
+  margin-top: clamp(12px, 1.65vw, 32px);
+}
+
+.cx-hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+ 
+  .cx-hero-container {
+    grid-template-columns: 1fr;
+  }
+  .cx-h1 {
+    font-size: 44px;
+  }
+}

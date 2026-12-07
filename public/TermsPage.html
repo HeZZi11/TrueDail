@@ -1,0 +1,3368 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="./support.js"></script>
+</head>
+
+<body>
+    <x-dc>
+        <!-- @template name="05 · Terms page" description="Terms of Service legal page" -->
+        <helmet>
+            <script src="./ds-base.js"></script>
+            <script src="./image-slot.js"></script>
+            <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap"
+                rel="stylesheet">
+            <style>
+                [data-hidden] {
+                    display: none !important
+                }
+
+                body {
+                    margin: 0;
+                    background: var(--bg-page);
+                    color: var(--ink);
+                    font-family: var(--font-text);
+                    -webkit-font-smoothing: antialiased
+                }
+
+                a {
+                    color: inherit
+                }
+
+                a:hover {
+                    color: var(--teal-800)
+                }
+
+                .wrap {
+                    box-sizing: border-box;
+                    max-width: calc(var(--container) + 2*var(--gutter));
+                    margin: 0 auto;
+                    padding: 0 var(--gutter);
+                    width: 100%
+                }
+
+                .ph {
+                    background-color: var(--grey-100);
+                    border: 1.5px dashed var(--grey-500);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    font: 400 12px/1 'IBM Plex Mono', monospace;
+                    color: var(--grey-500);
+                    text-transform: uppercase;
+                    box-sizing: border-box;
+                    flex: none;
+                    background-image: linear-gradient(to top right, transparent calc(50% - 1px), var(--grey-300) 50%, transparent calc(50% + 1px)), linear-gradient(to bottom right, transparent calc(50% - 1px), var(--grey-300) 50%, transparent calc(50% + 1px))
+                }
+
+                .ph span {
+                    background: var(--grey-100);
+                    padding: 3px 8px
+                }
+
+                .phd {
+                    background: #4a4a46;
+                    border: 1.5px dashed var(--grey-500);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font: 400 12px/1 'IBM Plex Mono', monospace;
+                    color: #d6d6d1;
+                    box-sizing: border-box
+                }
+
+                .ds-nav {
+                    padding: 0 115px;
+                    height: 98px;
+                    background: #fff
+                }
+
+                .ds-nav__links {
+                    gap: 43px;
+                    margin-left: 47px
+                }
+
+                .ds-nav .ds-nav__link {
+                    font-family: var(--font-hero);
+                    font-size: clamp(12px, 1.1vw, 18px) !important;
+                    letter-spacing: .01em;
+                    text-transform: uppercase;
+                    color: #000A1B;
+                    font-weight: 600 !important
+                }
+
+                .ds-nav__actions .ds-btn {
+                    height: clamp(34px, 2.9vw, 52px);
+                    padding: 0 clamp(16px, 1.6vw, 30px);
+                    background: #fff;
+                    border: 1.5px solid #000A1B;
+                    border-radius: 3px;
+                    font-family: var(--font-hero);
+                    font-size: clamp(12px, .95vw, 16px);
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    color: #000A1B;
+                    font-weight: 700 !important
+                }
+
+                .ds-nav__actions .ds-btn:hover {
+                    background: #000A1B;
+                    color: #fff
+                }
+
+                body *:not(.ph):not(.phd):not(.ph *):not(.phd *):not(.ben__b):not(.faq__a):not(.faq__q):not(.faq__q *):not(.faq__title):not(.ben__title):not(.ben__t):not(.ben__pill):not(.car__lbl):not(.car__h):not(.rp-card):not(.rp-card *):not(.car__agent--mt *):not(.car__agent--sc *):not(.ds-nav__link):not(.ds-nav__actions .ds-btn):not(.ds-nav__actions .ds-btn *):not(.ro *):not(.legal *) {
+                    font-family: var(--font-hero) !important;
+                    font-weight: 500 !important
+                }
+
+                .hero__h,
+                .hero__h * {
+                    font-weight: 700 !important
+                }
+
+                .hero .ds-btn--primary {
+                    font-size: 12px
+                }
+
+                .hero .ds-btn--secondary {
+                    font-size: 12px;
+                    color: #000A1B;
+                    border-color: #000A1B
+                }
+
+                .hero .ds-btn--secondary:hover {
+                    background: #000A1B;
+                    color: #fff
+                }
+
+                .logo-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: var(--gap)
+                }
+
+                .logo-tile img {
+                    display: block;
+                    object-fit: contain
+                }
+
+                .logo-tile {
+                    border: 1px solid var(--grey-300);
+                    box-sizing: border-box
+                }
+
+                .logo-tile {
+                    position: relative;
+                    aspect-ratio: 476/208;
+                    background: var(--black);
+                    border-radius: var(--radius-sm);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    text-decoration: none;
+                    overflow: hidden
+                }
+
+                .logo-tile .phd {
+                    background: #1c1c1c;
+                    border-color: #3a3a3a;
+                    color: #8a8a8a;
+                    font-size: 10px
+                }
+
+                .logo-tile__pill {
+                    position: absolute;
+                    right: 12%;
+                    bottom: 8%;
+                    padding: 6px 12px;
+                    border-radius: 999px;
+                    background: #1f1416;
+                    border: 1px solid #3a2a2d;
+                    color: #F0185A;
+                    font: 500 12px/1 var(--font-hero)
+                }
+
+                .logo-tile:hover .logo-tile__pill {
+                    background: #2b1a1e
+                }
+
+                .dark__slot {
+                    box-sizing: border-box;
+                    width: 100%;
+                    margin-top: 40px;
+                    padding: 28px 31px;
+                    border-radius: 8px;
+                    background: rgba(255, 255, 255, 0.06);
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) auto;
+                    gap: 24px;
+                    color: #fff
+                }
+
+                .step-card__text {
+                    margin: 0;
+                    max-width: 273px;
+                    font: 500 12px/1.25 var(--font-hero);
+                    color: #fff
+                }
+
+                .step-card__main {
+                    display: flex;
+                    flex-direction: column;
+                    min-width: 0
+                }
+
+                .step-card__title {
+                    margin: 0;
+                    color: #fff;
+                    font: 600 28px/1.1 var(--font-hero);
+                    letter-spacing: -0.01em
+                }
+
+                .step-card__body {
+                    margin: 16px 0 0;
+                    font: 400 20px/1.5 var(--font-body);
+                    color: #D6DDD0
+                }
+
+                .step-card__foot {
+                    margin-top: auto;
+                    padding-top: 24px;
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    font: 400 16px/1.2 var(--font-hero);
+                    color: #E8ECE4
+                }
+
+                .step-card__logo {
+                    flex: none;
+                    box-sizing: border-box;
+                    width: 120px;
+                    height: 32px;
+                    border: 1.5px dashed #9FB09A;
+                    border-radius: 4px;
+                    display: grid;
+                    place-items: center;
+                    font: 400 9px/1 "IBM Plex Mono", ui-monospace, monospace;
+                    letter-spacing: .06em;
+                    color: #9FB09A
+                }
+
+                .step-card__stat {
+                    min-width: 0;
+                    background: rgba(0, 0, 0, 0.25);
+                    border-radius: 6px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    text-align: center;
+                    padding: 16px
+                }
+
+                .step-card__num {
+                    font: 700 56px/1 var(--font-hero);
+                    letter-spacing: -0.03em;
+                    color: #fff
+                }
+
+                .step-card__label {
+                    margin-top: 4px;
+                    font: 600 20px/1.2 var(--font-hero);
+                    color: #fff
+                }
+
+                .dap-box {
+                    position: relative;
+                    width: 100%;
+                    overflow: hidden
+                }
+
+                .dap-frame {
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    display: block;
+                    border: 0;
+                    background: transparent;
+                    overflow: hidden;
+                    transform-origin: top center;
+                    overscroll-behavior: none
+                }
+
+                .circ {
+                    border-radius: 50%
+                }
+
+                .abs {
+                    position: absolute
+                }
+
+                .row-c {
+                    display: flex;
+                    gap: 15px;
+                    justify-content: center
+                }
+
+                .head-c {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    gap: 14px;
+                    margin-bottom: 64px
+                }
+
+                .grid3 {
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: var(--gap)
+                }
+
+                .grid2 {
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 17px
+                }
+
+                .ds-card {
+                    position: relative
+                }
+
+                .ds-card .ds-card__title {
+                    font-size: 26px;
+                    line-height: 29px
+                }
+
+                .hero {
+                    padding: 98px var(--gutter) 150px;
+                    text-align: center;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center
+                }
+
+                .hero__h {
+                    font-family: var(--font-hero);
+                    font-weight: 700;
+                    font-size: 96px;
+                    line-height: 94px;
+                    letter-spacing: -0.045em
+                }
+
+                .hero__accent {
+                    position: relative;
+                    display: inline-block
+                }
+
+                .hero__underline {
+                    position: absolute;
+                    right: -10px;
+                    bottom: -24px
+                }
+
+                .hero__lead {
+                    color: #000000;
+                    font-family: var(--font-hero);
+                    font-weight: 500;
+                    font-size: 32px;
+                    line-height: 39px;
+                    max-width: 1048px;
+                    margin: 38px 0 40px
+                }
+
+                .car {
+                    background: #fff;
+                    padding: 40px 0;
+                    --cw: calc(100vw - 318px);
+                    --gap: 20px
+                }
+
+                .car__vp {
+                    position: relative;
+                    height: calc(var(--cw) * 0.579);
+                    max-width: calc(var(--cw) + 224px);
+                    margin: 0 auto;
+                    overflow: hidden;
+                    touch-action: pan-y
+                }
+
+                .car__card {
+                    --o: 0;
+                    transform: translateX(calc(var(--o) * (var(--cw) + var(--gap))));
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    width: var(--cw);
+                    height: 100%;
+                    margin-left: calc(var(--cw) / -2);
+                    border-radius: 12px;
+                    overflow: hidden;
+                    background: #357362;
+                    transition: transform .6s ease-in-out, background-color .6s ease-in-out;
+                    cursor: pointer
+                }
+
+                .car__card.is-active {
+                    cursor: default
+                }
+
+                .car__card[data-idx="0"] {
+                    background: #0D7262
+                }
+
+                .car__agent--reps {
+                    min-height: 602px
+                }
+
+                .rp-card,
+                .rp-card * {
+                    font-family: Inter, sans-serif
+                }
+
+                .car__card[data-idx="1"] {
+                    background: #C3DFAD
+                }
+
+                .car__agent {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: max(1040px, calc(100% / var(--as, 1)));
+                    height: calc(100% / var(--as, 1));
+                    min-height: 597px;
+                    transform-origin: 0 0;
+                    transform: scale(var(--as, 1))
+                }
+
+                .car__card[data-idx="1"] .car__copy,
+                .car__card[data-idx="2"] .car__copy,
+                .car__card[data-idx="1"] .car__lbl,
+                .car__card[data-idx="1"] .car__h,
+                .car__card[data-idx="2"] .car__lbl,
+                .car__card[data-idx="2"] .car__h {
+                    color: #000A1B
+                }
+
+                .car__card[data-idx="1"] .car__panel {
+                    background: #D4EBC6
+                }
+
+                .car__card[data-idx="2"] .car__panel {
+                    background: #EEF9E6
+                }
+
+                .car__card.no-anim {
+                    transition: none
+                }
+
+                .car__inner {
+                    position: absolute;
+                    inset: 0;
+                    transition: opacity .4s ease
+                }
+
+                .car__card:not(.is-active) .car__inner {
+                    opacity: .35;
+                    pointer-events: none
+                }
+
+                .car__copy {
+                    position: absolute;
+                    left: 56px;
+                    top: 56px;
+                    max-width: 520px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                    color: #fff
+                }
+
+                .car__lbl {
+                    font-family: "PolySans", sans-serif;
+                    font-size: 13px;
+                    line-height: 1;
+                    letter-spacing: .08em;
+                    text-transform: uppercase;
+                    font-weight: 600 !important;
+                    color: #fff
+                }
+
+                .car__h {
+                    margin: 0;
+                    font-family: "PolySans", sans-serif;
+                    font-size: 52px;
+                    line-height: 1.1;
+                    letter-spacing: -0.02em;
+                    font-weight: 400 !important;
+                    color: #fff;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden
+                }
+
+                .car__panel {
+                    position: absolute;
+                    left: 56px;
+                    bottom: -24px;
+                    width: 520px;
+                    height: 340px;
+                    max-width: calc(100% - 112px);
+                    background: #5E9A86;
+                    border-radius: 16px;
+                    padding: 16px;
+                    box-sizing: border-box
+                }
+
+                .car__person {
+                    position: absolute;
+                    right: 0;
+                    bottom: 0;
+                    width: 42%;
+                    height: 88%
+                }
+
+                .car__dots {
+                    display: flex;
+                    justify-content: center;
+                    gap: 16px;
+                    margin-top: 18px
+                }
+
+                .car__dot {
+                    width: 64px;
+                    height: 4px;
+                    padding: 0;
+                    border: 0;
+                    border-radius: 2px;
+                    background: #DDF5D2;
+                    cursor: pointer;
+                    overflow: hidden
+                }
+
+                .car__dot span {
+                    display: block;
+                    height: 100%;
+                    width: 0;
+                    background: #0A5C4C;
+                    border-radius: 2px
+                }
+
+                @media (max-width:767px) {
+                    .car {
+                        --cw: calc(100vw - 32px)
+                    }
+
+                    .car__vp {
+                        height: 480px;
+                        max-width: none
+                    }
+
+                    .car__copy {
+                        left: 24px;
+                        top: 28px;
+                        right: 24px
+                    }
+
+                    .car__h {
+                        font-size: 32px
+                    }
+
+                    .car__panel {
+                        left: 24px;
+                        width: calc(100% - 48px);
+                        max-width: none;
+                        height: 200px
+                    }
+
+                    .car__person {
+                        width: 55%;
+                        height: 60%
+                    }
+
+                    .car__card.is-prev,
+                    .car__card.is-next {
+                        visibility: hidden
+                    }
+                }
+
+                .bar {
+                    display: block;
+                    height: 8px;
+                    background: var(--grey-300);
+                    border-radius: 4px
+                }
+
+                .sec {
+                    box-sizing: border-box
+                }
+
+                .dark {
+                    padding: 132px 0 110px;
+                    color: #fff;
+                    background: radial-gradient(ellipse 620px 420px at 28% 22%, #5b7a4d 0%, rgba(91, 122, 77, 0) 70%), radial-gradient(ellipse 820px 760px at 88% 58%, rgba(207, 230, 187, .9) 0%, rgba(207, 230, 187, 0) 62%), var(--forest-950)
+                }
+
+                .dark__grid {
+                    display: grid;
+                    grid-template-columns: 316px 569px minmax(0, 1fr);
+                    gap: 32px;
+                    align-items: start
+                }
+
+                .vtabs {
+                    display: flex;
+                    flex-direction: column;
+                    margin-top: 168px
+                }
+
+                .vtab {
+                    position: relative;
+                    appearance: none;
+                    background: none;
+                    border: 0;
+                    border-top: 2px solid #d6d6d1;
+                    height: 63px;
+                    text-align: left;
+                    padding-left: 17px;
+                    color: #fff;
+                    font: 400 22px/1 var(--font-display);
+                    letter-spacing: -0.02em;
+                    cursor: pointer
+                }
+
+                .vtab[aria-selected=true] {
+                    font-weight: 600
+                }
+
+                .vtab[aria-selected=true]::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: -2px;
+                    width: 20px;
+                    height: 2px;
+                    background: var(--green-500)
+                }
+
+                .vtab:hover {
+                    color: var(--mint-100)
+                }
+
+                .dash {
+                    background: var(--mint-50);
+                    border-radius: 50px;
+                    padding: 29px 30px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                    color: var(--ink);
+                    font: 400 16px/1.3 var(--font-text)
+                }
+
+                .dash__c {
+                    background: #fff;
+                    border-radius: 10px;
+                    padding: 18px 20px;
+                    box-sizing: border-box
+                }
+
+                .dash__head {
+                    border-top: 6px solid var(--sage-300)
+                }
+
+                .dash__split {
+                    display: grid;
+                    grid-template-columns: 191px 1fr;
+                    gap: 20px
+                }
+
+                .mut {
+                    color: var(--grey-500)
+                }
+
+                .dark__detail {
+                    margin-top: 166px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 18px;
+                    max-width: 380px
+                }
+
+                .dark__detail .ds-body {
+                    color: #fff
+                }
+
+                .dark__icon {
+                    width: 47px;
+                    height: 47px;
+                    border-radius: 50%;
+                    background: var(--mint-100);
+                    color: var(--teal-800);
+                    display: grid;
+                    place-items: center
+                }
+
+                .flow {
+                    position: relative;
+                    width: 1285px;
+                    height: 448px;
+                    margin: 0 auto
+                }
+
+                .ring {
+                    position: absolute;
+                    width: 62px;
+                    height: 62px;
+                    border-radius: 50%;
+                    background: var(--green-500);
+                    box-shadow: 0 0 0 12px var(--mint-100) inset;
+                    border: 0
+                }
+
+                .node {
+                    position: absolute;
+                    top: 208px;
+                    height: 55px;
+                    background: var(--sage-node);
+                    border-radius: 3px;
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding-left: 22px;
+                    box-sizing: border-box;
+                    font: 600 18px/1.1 var(--font-display)
+                }
+
+                .circle {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 50%
+                }
+
+                .flow__l {
+                    font: 400 20px/1 var(--font-display);
+                    background: #fff;
+                    padding: 0 6px
+                }
+
+                .bento {
+                    display: grid;
+                    grid-template-columns: 317px 329px 318px 317px;
+                    gap: 16px;
+                    justify-content: space-between;
+                    grid-template-rows: 336px 294px 367px 295px;
+                    grid-template-areas: "s1 lg vd vd" "q1 q1 s2 s3" "q1 q1 q2 q2" "s4 s4 q2 q2"
+                }
+
+                .bento__stat {
+                    background: var(--black);
+                    color: var(--mint-50);
+                    padding: 33px
+                }
+
+                .bento__v {
+                    font: 600 70px/1 var(--font-display);
+                    letter-spacing: -0.02em
+                }
+
+                .bento__l {
+                    font: 600 17px/1.25 var(--font-display);
+                    margin-top: 18px
+                }
+
+                .bento__q {
+                    color: #fff;
+                    padding: 32px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 26px
+                }
+
+                .bento__qt {
+                    font: 600 30px/35px var(--font-display);
+                    letter-spacing: -0.01em
+                }
+
+                .bento__play {
+                    position: absolute;
+                    left: 20px;
+                    bottom: 20px;
+                    width: 43px;
+                    height: 43px;
+                    border: 0;
+                    background: #d6d6d1;
+                    display: grid;
+                    place-items: center;
+                    cursor: pointer
+                }
+
+                .logos {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 48px
+                }
+
+                .pricing {
+                    display: grid;
+                    grid-template-columns: repeat(20, minmax(0, 1fr));
+                    gap: 16px;
+                    padding-bottom: 40px
+                }
+
+                .pcard {
+                    position: relative;
+                    box-sizing: border-box;
+                    min-height: 340px;
+                    padding: 32px 32px 36px;
+                    border-radius: 20px;
+                    background: #F7F7F7;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                    overflow: hidden
+                }
+
+                .pcard--1,
+                .pcard--2 {
+                    grid-column: span 10
+                }
+
+                .pcard--3 {
+                    grid-column: span 11
+                }
+
+                .pcard--4 {
+                    grid-column: span 9
+                }
+
+                .pcard__num {
+                    position: absolute;
+                    top: 32px;
+                    right: 32px;
+                    font: 400 16px/1 var(--font-hero);
+                    color: #000A1B
+                }
+
+                .pcard__title {
+                    margin: 0;
+                    padding-right: 48px;
+                    font: 400 36px/1.1 var(--font-hero);
+                    letter-spacing: -0.02em;
+                    color: #000
+                }
+
+                .pcard__art {
+                    flex: 1;
+                    min-height: 110px;
+                    border-radius: 12px
+                }
+
+                .pcard__body {
+                    margin: 0;
+                    max-width: 520px;
+                    font: 400 16px/1.45 var(--font-hero);
+                    color: #5a5a5a
+                }
+
+                .stack {
+                    padding: 80px 0 120px;
+                    background: radial-gradient(ellipse 60% 55% at 50% 60%, #f4f5f4 0%, #fff 70%)
+                }
+
+                .stack__title {
+                    font-family: var(--font-hero);
+                    font-weight: 700;
+                    font-size: 72px;
+                    line-height: 1;
+                    letter-spacing: -0.03em;
+                    color: #000
+                }
+
+                .stack__lead {
+                    margin: 0;
+                    font: 400 26px/1.3 var(--font-hero);
+                    color: #4b5563
+                }
+
+                .stack__grid {
+                    display: grid;
+                    grid-template-columns: repeat(5, minmax(0, 1fr));
+                    gap: 20px
+                }
+
+                .stack__card {
+                    height: 150px;
+                    box-sizing: border-box;
+                    background: #fff;
+                    border-radius: 16px;
+                    box-shadow: 0 10px 40px rgba(0, 0, 0, .05);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 16px
+                }
+
+                .stack__logo {
+                    display: block;
+                    height: 64px;
+                    width: auto;
+                    max-width: 70%;
+                    object-fit: contain;
+                    mix-blend-mode: multiply
+                }
+
+                .stack__name {
+                    font: 600 18px/1 var(--font-hero);
+                    color: #111;
+                    background: linear-gradient(90deg, var(--green-500), var(--teal-800));
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: #111;
+                    transition: -webkit-text-fill-color .2s ease
+                }
+
+                .stack__card {
+                    transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out)
+                }
+
+                .stack__card:hover {
+                    transform: translateY(-6px);
+                    box-shadow: 0 18px 50px rgba(0, 0, 0, .09)
+                }
+
+                .stack__card:hover .stack__name {
+                    -webkit-text-fill-color: transparent
+                }
+
+                .hiw {
+                    position: relative;
+                    height: 300vh;
+                    background: #fff
+                }
+
+                .hiw__stage {
+                    position: sticky;
+                    top: 0;
+                    height: 100vh;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    gap: 28px
+                }
+
+                .hiw__label {
+                    margin: 0;
+                    font: 400 28px/1 var(--font-hero);
+                    color: #6b6b6b;
+                    letter-spacing: -0.01em
+                }
+
+                .hiw__track {
+                    display: flex;
+                    gap: 20px;
+                    width: max-content;
+                    padding: 0 max(56px, calc((100vw - 1328px)/2));
+                    will-change: transform
+                }
+
+                .hiw-card {
+                    position: relative;
+                    flex: none;
+                    width: 880px;
+                    border-radius: 24px;
+                    overflow: hidden;
+                    background: radial-gradient(ellipse 70% 60% at 70% 30%, rgba(93, 187, 115, .16), rgba(93, 187, 115, 0) 70%), linear-gradient(0deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0/40px 40px, linear-gradient(135deg, #1B2417, #111);
+                    box-shadow: inset 0 0 120px rgba(93, 187, 115, .10), inset 0 0 0 1px rgba(255, 255, 255, .06);
+                    color: #fff
+                }
+
+                .hiw-canvas {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 880px;
+                    height: 520px;
+                    transform-origin: top left
+                }
+
+                .hiw-canvas>* {
+                    position: absolute
+                }
+
+                .hiw-svg {
+                    left: 0;
+                    top: 0;
+                    pointer-events: none
+                }
+
+                .hiw-text {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px
+                }
+
+                .hiw-title {
+                    margin: 0;
+                    font: 600 48px/1 var(--font-hero);
+                    letter-spacing: -0.03em;
+                    color: #fff
+                }
+
+                .hiw-sub {
+                    margin: 0;
+                    font: 400 17px/1.35 var(--font-hero);
+                    color: #fff
+                }
+
+                .hiw-chip {
+                    box-sizing: border-box;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 30px;
+                    padding: 0 12px;
+                    border-radius: 999px;
+                    border: 1px solid rgba(255, 255, 255, .15);
+                    background: rgba(255, 255, 255, .05);
+                    font: 500 12px/1 var(--font-hero);
+                    color: #fff;
+                    white-space: nowrap
+                }
+
+                .hiw-chip--check {
+                    background: rgba(224, 242, 211, .10);
+                    border-color: rgba(93, 187, 115, .45);
+                    color: #E0F2D3
+                }
+
+                .hiw-chip--green {
+                    background: #5DBB73;
+                    border-color: #5DBB73;
+                    color: #0b1a10
+                }
+
+                .hiw-chip--amber {
+                    background: #E7B24C;
+                    border-color: #E7B24C;
+                    color: #2a1c00
+                }
+
+                .hiw-chip--grey {
+                    background: rgba(255, 255, 255, .12);
+                    color: #cfd3cf
+                }
+
+                .hiw-table {
+                    box-sizing: border-box;
+                    border: 1px solid rgba(255, 255, 255, .15);
+                    border-radius: 12px;
+                    background: rgba(0, 0, 0, .35);
+                    overflow: hidden;
+                    font: 400 12px/1 var(--font-hero)
+                }
+
+                .hiw-tr {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr 1fr 1.15fr;
+                    gap: 8px;
+                    height: 26px;
+                    align-items: center;
+                    padding: 0 14px;
+                    border-top: 1px solid rgba(255, 255, 255, .06);
+                    color: rgba(255, 255, 255, .62);
+                    white-space: nowrap
+                }
+
+                .hiw-th {
+                    height: 32px;
+                    border-top: 0;
+                    background: rgba(255, 255, 255, .05);
+                    color: #fff;
+                    font-weight: 500
+                }
+
+                .hiw-dim {
+                    color: rgba(255, 255, 255, .3)
+                }
+
+                .hiw-core {
+                    box-sizing: border-box;
+                    width: 110px;
+                    height: 110px;
+                    border-radius: 22px;
+                    display: grid;
+                    place-items: center;
+                    background: linear-gradient(135deg, #5DBB73, #2F5E52);
+                    box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 0 50px rgba(93, 187, 115, .55)
+                }
+
+                .hiw-out {
+                    width: 140px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 10px
+                }
+
+                .hiw-cap {
+                    font: 400 12px/1.2 var(--font-hero);
+                    color: rgba(255, 255, 255, .7)
+                }
+
+                .hiw-logo {
+                    box-sizing: border-box;
+                    width: 148px;
+                    height: 114px;
+                    padding: 14px 16px;
+                    border-radius: 16px;
+                    background: linear-gradient(135deg, #5DBB73, #2F5E52);
+                    box-shadow: 0 0 0 1px rgba(255, 255, 255, .15), 0 0 40px rgba(93, 187, 115, .35)
+                }
+
+                .hiw-dest {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px
+                }
+
+                .hiw-ico {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    display: grid;
+                    place-items: center;
+                    border: 1px solid rgba(255, 255, 255, .15);
+                    background: rgba(255, 255, 255, .06)
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .hiw {
+                        height: auto;
+                        padding: 100px 0
+                    }
+
+                    .hiw__stage {
+                        position: static;
+                        height: auto
+                    }
+
+                    .hiw__track {
+                        width: auto;
+                        overflow-x: auto;
+                        transform: none !important
+                    }
+                }
+
+                @media (max-width:767px) {
+                    .hiw {
+                        height: auto;
+                        padding: 72px 0
+                    }
+
+                    .hiw__stage {
+                        position: static;
+                        height: auto
+                    }
+
+                    .hiw__track {
+                        flex-direction: column;
+                        width: auto;
+                        padding: 0 20px;
+                        transform: none !important
+                    }
+
+                    .hiw-card {
+                        width: 100%
+                    }
+                }
+
+                .faq {
+                    background: #fff;
+                    color: #000A1B;
+                    padding: 48px var(--gutter) 120px
+                }
+
+                .faq__in {
+                    max-width: 1280px;
+                    margin: 0 auto
+                }
+
+                .faq__title {
+                    color: #000A1B;
+                    font-family: "PolySans", sans-serif;
+                    font-weight: 300;
+                    font-size: 48px;
+                    line-height: 1.05;
+                    letter-spacing: -0.03em;
+                    margin: 0 0 56px
+                }
+
+                .faq__list {
+                    display: flex;
+                    flex-direction: column
+                }
+
+                .faq__item {
+                    padding: 20px 0
+                }
+
+                .faq__q {
+                    position: relative;
+                    width: 100%;
+                    box-sizing: border-box;
+                    appearance: none;
+                    background: none;
+                    border: 0;
+                    padding: 0 80px 0 0;
+                    color: #000A1B;
+                    text-align: left;
+                    cursor: pointer;
+                    font: 300 20px/1.3 "PolySans", sans-serif;
+                    letter-spacing: -0.01em;
+                    text-wrap: pretty
+                }
+
+                .faq__q:hover {
+                    color: #000A1B
+                }
+
+                .faq__icon {
+                    position: absolute;
+                    top: 50%;
+                    right: 0;
+                    transform: translateY(-50%);
+                    width: 36px;
+                    height: 36px;
+                    display: grid;
+                    place-items: center
+                }
+
+                .faq__icon::before,
+                .faq__icon::after {
+                    content: "";
+                    position: absolute;
+                    background: currentColor;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%)
+                }
+
+                .faq__icon::before {
+                    width: 20px;
+                    height: 2px
+                }
+
+                .faq__icon::after {
+                    width: 2px;
+                    height: 20px;
+                    transition: transform .2s
+                }
+
+                .faq__item.is-open .faq__icon::after {
+                    transform: translate(-50%, -50%) scaleY(0)
+                }
+
+                .faq__q:focus-visible {
+                    outline: 2px solid var(--focus-ring);
+                    outline-offset: 6px
+                }
+
+                .faq__a {
+                    margin: 20px 0 0;
+                    font: 400 16px/24px "Untitled Serif", sans-serif;
+                    color: #000A1B;
+                    max-width: 860px
+                }
+
+                @media (max-width:767px) {
+                    .faq {
+                        padding: 80px 20px
+                    }
+
+                    .faq__title {
+                        font-size: 36px;
+                        margin-bottom: 40px
+                    }
+
+                    .faq__item {
+                        padding: 18px 0
+                    }
+
+                    .faq__q {
+                        font-size: 20px;
+                        padding-right: 48px
+                    }
+
+                    .faq__icon::before {
+                        width: 22px
+                    }
+
+                    .faq__icon::after {
+                        height: 22px
+                    }
+                }
+
+                .site-foot {
+                    background: #000;
+                    color: #fff;
+                    padding: 140px 56px 50px
+                }
+
+                .site-foot__cta {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 72px;
+                    text-align: center
+                }
+
+                .site-foot__t {
+                    margin: 0;
+                    max-width: 1000px;
+                    font: 500 48px/1.1 "PolySans", sans-serif;
+                    letter-spacing: -0.03em;
+                    color: #FFFFFF;
+                    text-wrap: balance
+                }
+
+                .site-foot .site-foot__btn {
+                    display: inline-flex;
+                    align-items: center;
+                    height: 38px;
+                    padding: 0 16px;
+                    border: 1.5px solid #fff;
+                    border-radius: 2px;
+                    color: #F0F0F0;
+                    font: 500 12px/1 "PolySans", sans-serif;
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    transition: background .2s, color .2s
+                }
+
+                .site-foot .site-foot__btn:hover {
+                    background: #fff;
+                    color: #000
+                }
+
+                .site-foot__legal,
+                .site-foot__legal a,
+                .site-foot__tm {
+                    font: 300 14.4px/1 "PolySans", sans-serif !important;
+                    color: #FFFFFF80 !important
+                }
+
+                .site-foot__tm sup {
+                    font-size: 9px
+                }
+
+                @media (max-width:767px) {
+                    .site-foot {
+                        padding: 110px 20px 36px
+                    }
+
+                    .site-foot__t {
+                        font-size: 34px
+                    }
+
+                    .site-foot__cta {
+                        gap: 44px
+                    }
+
+                    .site-foot__bottom {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 28px
+                    }
+
+                    .site-foot__legal {
+                        flex-wrap: wrap
+                    }
+                }
+
+                .site-foot__cols {
+                    display: grid;
+                    grid-template-columns: 1.1fr 1.1fr 1fr 1fr 1fr 1fr;
+                    gap: 24px;
+                    margin-top: 88px
+                }
+
+                .site-foot__col {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 56px
+                }
+
+                .site-foot__grp {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px
+                }
+
+                .site-foot__h {
+                    font: 700 12px/1 var(--font-label);
+                    letter-spacing: .12em;
+                    text-transform: uppercase;
+                    color: #fff;
+                    margin-bottom: 12px
+                }
+
+                .site-foot a {
+                    color: #a3a6ad;
+                    text-decoration: none;
+                    font: 400 15px/1.3 var(--font-hero)
+                }
+
+                .site-foot a:hover {
+                    color: #fff
+                }
+
+                .site-foot__bottom {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    margin-top: 140px
+                }
+
+                .site-foot__social {
+                    display: flex;
+                    gap: 28px;
+                    align-items: center
+                }
+
+                .site-foot__social a {
+                    display: grid;
+                    place-items: center
+                }
+
+                .site-foot__legal {
+                    display: flex;
+                    gap: 16px;
+                    align-items: center;
+                    font: 400 15px/1 var(--font-hero);
+                    color: #a3a6ad
+                }
+
+                .site-foot__legal a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px
+                }
+
+                .closing {
+                    background: var(--black);
+                    color: #fff;
+                    padding: 125px 0 100px
+                }
+
+                .closing__foot {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    margin-top: 120px
+                }
+
+                .closing__links {
+                    display: flex;
+                    gap: 16px;
+                    font: 400 15px/1 var(--font-body);
+                    color: var(--footer-link)
+                }
+
+                .closing__links a {
+                    color: var(--footer-link);
+                    text-decoration: underline
+                }
+
+                .closing__links a:hover {
+                    color: #fff
+                }
+
+                .ic-square {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/square.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/square.svg)
+                }
+
+                .ic-dollar-sign {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/dollar-sign.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/dollar-sign.svg)
+                }
+
+                .ic-layout-grid {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/layout-grid.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/layout-grid.svg)
+                }
+
+                .ic-phone {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/phone.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/phone.svg)
+                }
+
+                .ic-mail {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/mail.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/mail.svg)
+                }
+
+                .ic-linkedin {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/linkedin.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/linkedin.svg)
+                }
+
+                .ic-x {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/x.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/x.svg)
+                }
+
+                .ic-check {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/check.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/check.svg)
+                }
+
+                .ic-play {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/play.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/play.svg)
+                }
+
+                .ic-twitter {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/twitter.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/twitter.svg)
+                }
+
+                .ic-facebook {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/facebook.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/facebook.svg)
+                }
+
+                .ic-instagram {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/instagram.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/instagram.svg)
+                }
+
+                .ic-youtube {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/youtube.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/youtube.svg)
+                }
+
+                .wf {
+                    position: relative;
+                    width: 100%;
+                    aspect-ratio: 1290/480;
+                    margin: 0 auto
+                }
+
+                .wf-svg {
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    overflow: visible
+                }
+
+                .wf-box {
+                    position: absolute;
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    padding: 0 20px;
+                    box-sizing: border-box;
+                    background: #B1D39C;
+                    border-radius: 6px;
+                    font: 500 17px/1.1 "PolySans", sans-serif;
+                    letter-spacing: .04em;
+                    color: #000A1B
+                }
+
+                .wf-label {
+                    position: absolute;
+                    margin: 0;
+                    transform: translate(-50%, -50%);
+                    white-space: nowrap;
+                    font: 400 18px/1 "PolySans", sans-serif;
+                    letter-spacing: .02em;
+                    color: #000A1B
+                }
+
+                .ic-bot-message-square {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/bot-message-square.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/bot-message-square.svg)
+                }
+
+                .ic-user-check {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/user-check.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/user-check.svg)
+                }
+
+                @media (max-width:767px) {
+                    .wf-box {
+                        font-size: 11px;
+                        gap: 6px;
+                        padding: 0 8px
+                    }
+
+                    .wf-box .ds-icon {
+                        width: 16px !important;
+                        height: 16px !important
+                    }
+
+                    .wf-label {
+                        font-size: 11px
+                    }
+                }
+
+                .ben {
+                    background: #fff;
+                    padding: 122px 50px 56px
+                }
+
+                .ben__head {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                    gap: 12px;
+                    margin-bottom: 45px
+                }
+
+                .ben__pill {
+                    border: 2px solid #A6CF95;
+                    border-radius: 999px;
+                    padding: 3px 15px;
+                    font: 300 16px/1.2 "PolySans", sans-serif;
+                    color: #000A1B
+                }
+
+                .ben__title {
+                    margin: 0;
+                    max-width: 760px;
+                    font: 400 48px/1.05 "PolySans", sans-serif;
+                    letter-spacing: -0.02em;
+                    color: #000A1B;
+                    text-wrap: balance
+                }
+
+                .ben__grid {
+                    max-width: none;
+                    margin: 0 auto;
+                    display: grid;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 15px
+                }
+
+                .ben__card {
+                    background: #EEEEF0;
+                    border: 1px solid #D6D6DA;
+                    border-radius: 3px;
+                    padding: 34px 33px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    min-height: 220px;
+                    box-sizing: border-box
+                }
+
+                .ben__card .ds-icon {
+                    width: 42px !important;
+                    height: 42px !important
+                }
+
+                .ben__t {
+                    margin: 26px 0 14px;
+                    font: 500 24px/1.1 "PolySans", sans-serif;
+                    letter-spacing: -0.02em;
+                    color: #000A1B
+                }
+
+                .ben__b {
+                    margin: 0;
+                    font: 400 14px/17.5px "Untitled Serif", sans-serif;
+                    color: #000A1B;
+                    text-wrap: pretty
+                }
+
+                @media (max-width:767px) {
+                    .ben {
+                        padding: 72px 20px
+                    }
+
+                    .ben__title {
+                        font-size: 34px
+                    }
+
+                    .ben__grid {
+                        grid-template-columns: 1fr
+                    }
+                }
+
+                .ic-user-round-check {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/user-round-check.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/user-round-check.svg)
+                }
+
+                .ic-headset {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/headset.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/headset.svg)
+                }
+
+                .ic-clipboard-list {
+                    -webkit-mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/clipboard-list.svg);
+                    mask-image: url(https://unpkg.com/lucide-static@0.460.0/icons/clipboard-list.svg)
+                }
+
+                .car__card[data-idx="2"] {
+                    background: #E0F2D3
+                }
+
+                .car__agent--sc {
+                    min-height: 602px
+                }
+
+                .car__agent--sc,
+                .car__agent--sc *:not(.car__h):not(.car__lbl) {
+                    font-family: Inter, sans-serif
+                }
+
+                .car__agent--mt {
+                    min-height: 600px;
+                    display: grid;
+                    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr)
+                }
+
+                .car__agent--mt,
+                .car__agent--mt *:not(.car__h):not(.car__lbl) {
+                    font-family: Inter, sans-serif;
+                    color: #0f1a14
+                }
+
+                .mt-photo {
+                    position: relative;
+                    min-width: 0;
+                    overflow: hidden;
+                    background: linear-gradient(160deg, #cfe3c0, #a9c79a)
+                }
+
+                .mt-right {
+                    padding: 36px 36px 30px;
+                    display: flex;
+                    flex-direction: column
+                }
+
+                .mt-panel {
+                    position: relative;
+                    background: #f2f8ec;
+                    border-radius: 12px;
+                    padding: 18px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px
+                }
+
+                .mt-pc {
+                    background: #fff;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    border: 1px solid #dcebd2
+                }
+
+                .mt-t {
+                    background: #fbf9ef;
+                    padding: 12px 14px;
+                    font-size: 14.5px;
+                    line-height: 1.55
+                }
+
+                .mt-t b {
+                    font-weight: 600
+                }
+
+                .mt-ok {
+                    color: #3e9a57 !important;
+                    font-weight: 700
+                }
+
+                .mt-sub {
+                    font-size: 13px;
+                    color: #5c5c56 !important;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px
+                }
+
+                .mt-cal {
+                    background: #fff;
+                    border: 1px solid #b8dca3;
+                    border-radius: 8px;
+                    padding: 12px 12px 14px
+                }
+
+                .mt-ch {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 14px;
+                    margin-bottom: 8px;
+                    color: #3c3c38 !important
+                }
+
+                .mt-grid {
+                    display: grid;
+                    grid-template-columns: repeat(7, 1fr);
+                    gap: 6px;
+                    text-align: center
+                }
+
+                .mt-wd {
+                    font-size: 12.5px;
+                    color: #5c5c56 !important
+                }
+
+                .mt-d {
+                    border: 1px solid #e6ece0;
+                    border-radius: 6px;
+                    padding: 7px 0;
+                    font-size: 14px;
+                    line-height: 1.35
+                }
+
+                .mt-off {
+                    color: #b9b9b4 !important
+                }
+
+                .mt-sel {
+                    position: relative;
+                    transition: all .35s
+                }
+
+                .mt-sel.on {
+                    border: 2px solid #3e9a57;
+                    background: #eef7e4;
+                    color: #3e9a57 !important;
+                    font-weight: 700;
+                    animation: mtpulse .5s ease-out
+                }
+
+                .mt-sel.on * {
+                    color: #3e9a57 !important
+                }
+
+                .mt-row {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px
+                }
+
+                .mt-pill {
+                    background: #2f5e52;
+                    color: #fff !important;
+                    border-radius: 6px;
+                    padding: 9px 14px;
+                    font-size: 17px;
+                    flex: 1
+                }
+
+                .mt-av {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: #c9b8a0;
+                    border: 2px solid #f2d88f;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-weight: 700;
+                    font-size: 13px;
+                    color: #fff !important;
+                    flex: none
+                }
+
+                .mt-bub {
+                    background: #c3dfad;
+                    border-radius: 8px;
+                    padding: 11px 14px;
+                    font-size: 16px;
+                    line-height: 1.35;
+                    flex: 1;
+                    min-height: 44px;
+                    box-sizing: border-box
+                }
+
+                .mt-spark {
+                    font-size: 20px;
+                    color: #3e9a57 !important;
+                    flex: none
+                }
+
+                .mt-st {
+                    opacity: 0;
+                    transform: translateY(10px)
+                }
+
+                .mt-go .mt-st {
+                    animation: mtup .55s ease-out forwards
+                }
+
+                .mt-go .mt-s1 {
+                    animation-delay: .2s
+                }
+
+                .mt-go .mt-s2 {
+                    animation-delay: .9s
+                }
+
+                .mt-go .mt-s3 {
+                    animation-delay: 2.3s;
+                    transform: translateX(24px)
+                }
+
+                .mt-go .mt-s4 {
+                    animation-delay: 3s
+                }
+
+                @keyframes mtup {
+                    to {
+                        opacity: 1;
+                        transform: none
+                    }
+                }
+
+                @keyframes mtpulse {
+                    0% {
+                        transform: scale(1)
+                    }
+
+                    50% {
+                        transform: scale(1.12)
+                    }
+
+                    100% {
+                        transform: scale(1)
+                    }
+                }
+
+                .mt-go .mt-spark {
+                    animation: mttw .8s 3.3s ease-in-out
+                }
+
+                @keyframes mttw {
+                    50% {
+                        transform: scale(1.4) rotate(20deg)
+                    }
+                }
+
+                .mt-cursor {
+                    position: absolute;
+                    width: 22px;
+                    height: 22px;
+                    pointer-events: none;
+                    opacity: 0;
+                    transition: left .9s cubic-bezier(.4, 0, .2, 1), top .9s cubic-bezier(.4, 0, .2, 1), opacity .3s;
+                    z-index: 5
+                }
+
+                .mt-cursor svg {
+                    transition: transform .15s
+                }
+
+                .mt-cursor.click svg {
+                    transform: scale(.8)
+                }
+
+                .mt-ring {
+                    position: absolute;
+                    inset: -6px;
+                    border: 2px solid #3e9a57;
+                    border-radius: 9px;
+                    opacity: 0
+                }
+
+                .mt-sel.on .mt-ring {
+                    animation: mtring 1s ease-out
+                }
+
+                @keyframes mtring {
+                    0% {
+                        opacity: .9;
+                        transform: scale(.9)
+                    }
+
+                    100% {
+                        opacity: 0;
+                        transform: scale(1.25)
+                    }
+                }
+
+                .mt-caret {
+                    display: inline-block;
+                    width: 2px;
+                    height: 1em;
+                    background: #0f1a14;
+                    vertical-align: -2px;
+                    margin-left: 1px;
+                    animation: mtblink .8s steps(1) infinite
+                }
+
+                @keyframes mtblink {
+                    50% {
+                        opacity: 0
+                    }
+                }
+
+                .mt-phn {
+                    display: inline-block
+                }
+
+                .mt-phn.ringing {
+                    animation: mtshake .5s ease-in-out 3
+                }
+
+                @keyframes mtshake {
+
+                    0%,
+                    100% {
+                        transform: rotate(0)
+                    }
+
+                    25% {
+                        transform: rotate(-15deg)
+                    }
+
+                    75% {
+                        transform: rotate(15deg)
+                    }
+                }
+
+                .mt-fade {
+                    transition: opacity .6s;
+                    opacity: 0 !important
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .mt-cursor {
+                        display: none
+                    }
+
+                    .mt-st {
+                        opacity: 1;
+                        transform: none
+                    }
+
+                    .mt-go * {
+                        animation: none !important
+                    }
+                }
+
+                .sc-host {
+                    height: auto !important;
+                    min-height: 100%
+                }
+
+                .ro h2 {
+                    font-family: var(--font-hero) !important;
+                    font-weight: 400 !important
+                }
+
+                .ro h3 {
+                    font-family: var(--font-hero) !important;
+                    font-weight: 500 !important
+                }
+
+                .ro p {
+                    font-family: 'Untitled Sans', var(--font-text) !important;
+                    font-weight: 400 !important
+                }
+
+                .legal li,
+                .legal p {
+                    font-family: 'Untitled Serif', Georgia, 'Times New Roman', serif !important;
+                    font-weight: 400 !important
+                }
+
+                .legal h1,
+                .legal h2,
+                .legal strong {
+                    font-weight: 600 !important
+                }
+
+                .legal h1 {
+                    font-family: var(--font-hero) !important;
+                    font-size: 64px !important;
+                    font-weight: 500 !important;
+                    color: #292929 !important
+                }
+
+                .legal h2 {
+                    font-family: var(--font-hero) !important;
+                    font-size: 24px !important;
+                    font-weight: 500 !important;
+                    color: #292929 !important
+                }
+
+                .legal p,
+                .legal li,
+                .legal ul,
+                .legal ol {
+                    font-family: 'Untitled Serif', Georgia, 'Times New Roman', serif !important;
+                    font-size: 16px !important;
+                    font-weight: 400 !important;
+                    color: #292929 !important
+                }
+
+                .dp-navwrap .ds-nav {
+                    gap: 0 !important;
+                    border-radius: 4px
+                }
+
+                .dp-navwrap .ds-nav__links {
+                    gap: clamp(20px, 3.3vw, 64px) !important;
+                    margin: 0 auto 0 clamp(24px, 3.7vw, 72px) !important
+                }
+
+                :root {
+                    --container-pad: max(var(--gutter), calc((100% - var(--container)) / 2))
+                }
+
+                .container {
+                    box-sizing: border-box;
+                    width: 100%;
+                    max-width: calc(var(--container) + 2*var(--gutter));
+                    margin-left: auto;
+                    margin-right: auto;
+                    padding-left: var(--gutter);
+                    padding-right: var(--gutter)
+                }
+
+                @media (max-width:767px) {
+                    :root {
+                        --gutter: 20px
+                    }
+                }
+
+                .legal__body>* {
+                    width: 100%;
+                    max-width: 860px;
+                    margin-left: auto;
+                    margin-right: auto
+                }
+
+                .legal>section:first-child>h1 {
+                    width: 100%;
+                    max-width: 860px;
+                    text-align: center !important
+                }
+
+                .ds-nav .ds-nav__link,
+                .ds-nav .ds-nav__actions .ds-btn,
+                .ds-nav .ds-nav__actions .ds-btn * {
+                    font-family: "PolySans", sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn {
+                    border-color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn:hover,
+                .ds-nav .ds-nav__actions .ds-btn:hover * {
+                    background: #111111 !important;
+                    color: #fff !important
+                }
+
+                /*navtype*/
+                .ds-nav .ds-nav__link,
+                .ds-nav a.ds-nav__link {
+                    font-family: 'PolySans', sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn,
+                .ds-nav .ds-nav__actions .ds-btn span {
+                    font-family: 'PolySans', sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #000A1B !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn:hover,
+                .ds-nav .ds-nav__actions .ds-btn:hover span {
+                    color: #fff !important
+                }
+
+                .ds-nav__links {
+                    gap: 43px;
+                    margin-left: 47px
+                }
+
+                .ds-nav .ds-nav__link {
+                    font-family: var(--font-hero);
+                    font-size: clamp(12px, 1.1vw, 18px) !important;
+                    letter-spacing: .01em;
+                    text-transform: uppercase;
+                    color: #000A1B;
+                    font-weight: 600 !important
+                }
+
+                .ds-nav__actions .ds-btn {
+                    height: clamp(34px, 2.9vw, 52px);
+                    padding: 0 clamp(16px, 1.6vw, 30px);
+                    background: #fff;
+                    border: 1.5px solid #000A1B;
+                    border-radius: 3px;
+                    font-family: var(--font-hero);
+                    font-size: clamp(12px, .95vw, 16px);
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    color: #000A1B;
+                    font-weight: 700 !important
+                }
+
+                .ds-nav__actions .ds-btn:hover {
+                    background: #000A1B;
+                    color: #fff
+                }
+
+                .site-foot {
+                    background: #000;
+                    color: #fff;
+                    padding: clamp(98px, 10.938vw, 196px) var(--container-pad) clamp(35px, 3.906vw, 70px)
+                }
+
+                .site-foot__cta {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: clamp(50.4px, 5.625vw, 100.8px);
+                    text-align: center
+                }
+
+                .site-foot__t {
+                    margin: 0;
+                    max-width: clamp(700px, 78.125vw, 1400px);
+                    font: 500 clamp(33.6px, 3.75vw, 67.2px)/1.1 "PolySans", sans-serif;
+                    letter-spacing: -0.03em;
+                    color: #FFFFFF;
+                    text-wrap: balance
+                }
+
+                .site-foot .site-foot__btn {
+                    display: inline-flex;
+                    align-items: center;
+                    height: clamp(26.6px, 2.969vw, 53.2px);
+                    padding: 0 clamp(11.2px, 1.25vw, 22.4px);
+                    border: 1.5px solid #fff;
+                    border-radius: 2px;
+                    color: #F0F0F0;
+                    font: 500 clamp(12px, 0.938vw, 16.8px)/1 "PolySans", sans-serif;
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    transition: background .2s, color .2s
+                }
+
+                .site-foot .site-foot__btn:hover {
+                    background: #fff;
+                    color: #000
+                }
+
+                .site-foot__legal,
+                .site-foot__legal a,
+                .site-foot__tm {
+                    font: 300 clamp(12px, 1.125vw, 20.2px)/1 "PolySans", sans-serif !important;
+                    color: #FFFFFF80 !important
+                }
+
+                .site-foot__tm sup {
+                    font-size: clamp(6.3px, 0.703vw, 12.6px)
+                }
+
+                .site-foot {
+                    padding: clamp(77px, 8.594vw, 154px) var(--container-pad) clamp(25.2px, 2.813vw, 50.4px)
+                }
+
+                .site-foot__t {
+                    font-size: 34px
+                }
+
+                .site-foot__cta {
+                    gap: 44px
+                }
+
+                .site-foot__bottom {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 28px
+                }
+
+                .site-foot__legal {
+                    flex-wrap: wrap
+                }
+
+                .site-foot__cols {
+                    display: grid;
+                    grid-template-columns: 1.1fr 1.1fr 1fr 1fr 1fr 1fr;
+                    gap: clamp(16.8px, 1.875vw, 33.6px);
+                    margin-top: clamp(61.6px, 6.875vw, 123.2px)
+                }
+
+                .site-foot__col {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(39.2px, 4.375vw, 78.4px)
+                }
+
+                .site-foot__grp {
+                    display: flex;
+                    flex-direction: column;
+                    gap: clamp(11px, 1.094vw, 19.6px)
+                }
+
+                .site-foot__h {
+                    font: 700 clamp(12px, 0.938vw, 16.8px)/1 var(--font-label);
+                    letter-spacing: .12em;
+                    text-transform: uppercase;
+                    color: #fff;
+                    margin-bottom: clamp(11px, 0.938vw, 16.8px)
+                }
+
+                .site-foot a {
+                    color: #a3a6ad;
+                    text-decoration: none;
+                    font: 400 clamp(12px, 1.172vw, 21px)/1.3 var(--font-hero)
+                }
+
+                .site-foot a:hover {
+                    color: #fff
+                }
+
+                .site-foot__bottom {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    margin-top: clamp(98px, 10.938vw, 196px)
+                }
+
+                .site-foot__social {
+                    display: flex;
+                    gap: clamp(19.6px, 2.188vw, 39.2px);
+                    align-items: center
+                }
+
+                .site-foot__social a {
+                    display: grid;
+                    place-items: center
+                }
+
+                .site-foot__legal {
+                    display: flex;
+                    gap: clamp(11.2px, 1.25vw, 22.4px);
+                    align-items: center;
+                    font: 400 clamp(12px, 1.172vw, 21px)/1 var(--font-hero);
+                    color: #a3a6ad
+                }
+
+                .site-foot__legal a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px
+                }
+
+                .dp-navwrap .ds-nav {
+                    gap: 0 !important;
+                    border-radius: 4px
+                }
+
+                .dp-navwrap .ds-nav__links {
+                    gap: clamp(20px, 3.3vw, 64px) !important;
+                    margin: 0 auto 0 clamp(24px, 3.7vw, 72px) !important
+                }
+
+                .ds-nav .ds-nav__link,
+                .ds-nav .ds-nav__actions .ds-btn,
+                .ds-nav .ds-nav__actions .ds-btn * {
+                    font-family: "PolySans", sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn {
+                    border-color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn:hover,
+                .ds-nav .ds-nav__actions .ds-btn:hover * {
+                    background: #111111 !important;
+                    color: #fff !important
+                }
+
+                /*navtype*/
+                .ds-nav .ds-nav__link,
+                .ds-nav a.ds-nav__link {
+                    font-family: 'PolySans', sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #111111 !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn,
+                .ds-nav .ds-nav__actions .ds-btn span {
+                    font-family: 'PolySans', sans-serif !important;
+                    font-size: 14px !important;
+                    font-weight: 500 !important;
+                    color: #000A1B !important
+                }
+
+                .ds-nav .ds-nav__actions .ds-btn:hover,
+                .ds-nav .ds-nav__actions .ds-btn:hover span {
+                    color: #fff !important
+                }
+
+                .site-foot h2.site-foot__t {
+                    font-family: 'PolySans', sans-serif !important;
+                    font-size: 34px !important
+                }
+
+                /*endnavsync*/
+                .dp-navwrap .ds-nav__actions .ds-btn {
+                    height: 36px !important
+                }
+            </style>
+            <style id="site-chrome">
+                body {
+                    overflow-x: clip
+                }
+
+                img {
+                    max-width: 100%
+                }
+
+                .dp-navwrap {
+                    padding: 14px 0 !important
+                }
+
+                .dp-navwrap .ds-nav {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    box-sizing: border-box;
+                    width: calc(100% - 2*max(var(--gutter), 7.8vw)) !important;
+                    max-width: 1400px !important;
+                    height: 58px !important;
+                    min-height: 58px !important;
+                    padding: 0 14px 0 24px !important;
+                    margin: 0 auto !important;
+                    border-radius: 4px;
+                    background: #fff
+                }
+
+                .dp-navwrap .ds-nav__actions .ds-btn {
+                    height: 36px !important;
+                    padding: 0 18px !important;
+                    letter-spacing: .08em;
+                    text-transform: uppercase;
+                    white-space: nowrap
+                }
+
+                .nav-tg {
+                    position: absolute;
+                    opacity: 0;
+                    pointer-events: none;
+                    width: 0;
+                    height: 0
+                }
+
+                .nav-burger {
+                    display: none
+                }
+
+                footer.site-foot {
+                    background: #000;
+                    color: #fff;
+                    padding: clamp(77px, 8.594vw, 154px) var(--container-pad) clamp(25.2px, 2.813vw, 50.4px)
+                }
+
+                footer.site-foot .site-foot__cta {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 44px;
+                    text-align: center
+                }
+
+                footer.site-foot h2.site-foot__t {
+                    margin: 0;
+                    max-width: none;
+                    font: 500 48px/1.1 'PolySans', sans-serif !important;
+                    letter-spacing: -0.03em;
+                    color: #fff;
+                    white-space: nowrap
+                }
+
+                footer.site-foot .site-foot__btn {
+                    display: inline-flex;
+                    align-items: center;
+                    height: clamp(36px, 2.969vw, 53.2px);
+                    padding: 0 clamp(16px, 1.25vw, 22.4px);
+                    border: 1.5px solid #fff;
+                    border-radius: 2px;
+                    color: #F0F0F0;
+                    font: 500 clamp(12px, 0.938vw, 16.8px)/1 'PolySans', sans-serif !important;
+                    letter-spacing: .14em;
+                    text-transform: uppercase;
+                    text-decoration: none;
+                    transition: background .2s, color .2s
+                }
+
+                footer.site-foot .site-foot__btn:hover {
+                    background: #fff;
+                    color: #000
+                }
+
+                footer.site-foot .site-foot__bottom {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                    gap: 24px;
+                    margin-top: clamp(98px, 10.938vw, 196px)
+                }
+
+                footer.site-foot .site-foot__legal {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: clamp(11.2px, 1.25vw, 22.4px);
+                    align-items: center
+                }
+
+                footer.site-foot .site-foot__legal,
+                footer.site-foot .site-foot__legal a,
+                footer.site-foot .site-foot__tm {
+                    font: 300 clamp(12px, 1.125vw, 20.2px)/1 'PolySans', sans-serif !important;
+                    color: #FFFFFF80 !important
+                }
+
+                footer.site-foot .site-foot__legal a {
+                    text-decoration: underline;
+                    text-underline-offset: 3px
+                }
+
+                footer.site-foot .site-foot__legal a:hover {
+                    color: #fff !important
+                }
+
+                footer.site-foot .site-foot__tm sup {
+                    font-size: .6em
+                }
+
+                @media (max-width:900px) {
+                    .dp-navwrap .ds-nav {
+                        width: calc(100% - 32px) !important;
+                        padding: 0 10px 0 16px !important
+                    }
+
+                    .dp-navwrap .ds-nav__links {
+                        display: none !important;
+                        position: absolute;
+                        top: calc(100% + 6px);
+                        left: 0;
+                        right: 0;
+                        margin: 0 !important;
+                        padding: 8px 16px;
+                        flex-direction: column;
+                        align-items: stretch;
+                        gap: 0 !important;
+                        background: #fff;
+                        border-radius: 4px;
+                        box-shadow: 0 12px 32px rgba(0, 10, 27, .14);
+                        list-style: none
+                    }
+
+                    .dp-navwrap .ds-nav__links li:empty {
+                        display: none
+                    }
+
+                    .dp-navwrap .ds-nav__links .ds-nav__link {
+                        display: block;
+                        padding: 14px 0;
+                        border-bottom: 1px solid #EEE
+                    }
+
+                    .dp-navwrap .ds-nav__links li:nth-last-child(2) .ds-nav__link {
+                        border-bottom: 0
+                    }
+
+                    .nav-tg:checked~.ds-nav__links {
+                        display: flex !important
+                    }
+
+                    .dp-navwrap .ds-nav__actions {
+                        margin-left: auto
+                    }
+
+                    .nav-burger {
+                        display: grid;
+                        place-items: center;
+                        width: 44px;
+                        height: 44px;
+                        margin-left: 6px;
+                        cursor: pointer;
+                        order: 3
+                    }
+
+                    .nav-burger span,
+                    .nav-burger span::before,
+                    .nav-burger span::after {
+                        display: block;
+                        width: 20px;
+                        height: 2px;
+                        background: #111;
+                        position: relative;
+                        content: '';
+                        transition: transform .2s
+                    }
+
+                    .nav-burger span::before {
+                        position: absolute;
+                        top: -6px
+                    }
+
+                    .nav-burger span::after {
+                        position: absolute;
+                        top: 6px
+                    }
+
+                    .nav-tg:checked~.nav-burger span {
+                        background: transparent
+                    }
+
+                    .nav-tg:checked~.nav-burger span::before {
+                        transform: translateY(6px) rotate(45deg)
+                    }
+
+                    .nav-tg:checked~.nav-burger span::after {
+                        transform: translateY(-6px) rotate(-45deg)
+                    }
+                }
+
+                @media (max-width:767px) {
+                    footer.site-foot {
+                        padding: 72px 20px 28px
+                    }
+
+                    footer.site-foot h2.site-foot__t {
+                        font-size: clamp(20px, 6.1vw, 48px) !important
+                    }
+
+                    footer.site-foot .site-foot__bottom {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 24px;
+                        margin-top: 72px
+                    }
+                }
+
+                @media (max-width:420px) {
+                    .dp-navwrap .ds-nav__logo .ds-wordmark {
+                        font-size: 28px !important
+                    }
+
+                    .dp-navwrap .ds-nav__actions .ds-btn {
+                        padding: 0 12px !important;
+                        font-size: 12px !important
+                    }
+                }
+            </style>
+        </helmet>
+        <div class="dp-navwrap" style="position:sticky;top:0;z-index:40;background:#F0F0F0;padding:14px 0">
+            <header class="ds-nav"
+                style="box-sizing:border-box;width:calc(100% - 2*max(var(--gutter),7.8vw));max-width:1400px;min-height:58px;height:58px;padding:0 14px 0 24px;margin:0 auto;border-radius:3px">
+                <a class="ds-nav__logo" href="HomePage.html"
+                    style="display:inline-flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1;text-decoration:none"><span
+                        class="ds-wordmark" style="font-size:34px;line-height:1;color:currentColor">TrueDial</span><span
+                        style="font-family:var(--font-hero);font-size:12px;line-height:1;letter-spacing:.01em;color:currentColor;margin:1px 1px 0 0">by
+                        boomerang</span></a><input type="checkbox" id="nav-tg" class="nav-tg"
+                    aria-label="Toggle menu"><label for="nav-tg" class="nav-burger"><span></span></label>
+                <ul class="ds-nav__links">
+                    <li><a class="ds-nav__link" href="HomePage.html#platform">Platform</a></li>
+                    <li><a class="ds-nav__link" href="PricingPage.html">Pricing</a></li>
+                    <li><a class="ds-nav__link" href="HomePage.html#faq">Faq</a></li>
+                    <li><a class="ds-nav__link" href="CalculatorPage.html">ROI Calculator</a></li>
+                    <li></li>
+                </ul>
+                <div class="ds-nav__actions"><a class="ds-btn ds-btn--secondary" href="DemoPage.html"><span>Book a
+                            demo</span></a></div>
+            </header>
+        </div>
+        <main class="legal">
+            <section
+                style="background:#F2F2F2;min-height:340px;display:flex;align-items:center;justify-content:center;padding:80px var(--container-pad);box-sizing:border-box">
+                <h1
+                    style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:72px;line-height:1;text-align:left">
+                    Terms of Service</h1>
+            </section>
+            <div class="container legal__body"
+                style="padding-top:16px;padding-bottom:120px;display:flex;flex-direction:column;gap:40px">
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        Overview</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B;color:#5C5C56">
+                        Last updated: 25 September 2026</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        These Terms of Service (“Terms”) govern your access to and use of the TrueDial website,
+                        platform, and services. They form a binding agreement between TrueDial, a company registered in
+                        India, with its registered office at the address published on TrueDial’s website (“TrueDial”,
+                        “we”, “us”, “our”), and the business or organisation that accesses or uses the Services
+                        (“Customer”, “you”, “your”). TrueDial and Customer are each a “Party” and together the
+                        “Parties”.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        By creating an account, signing an Order Form, clicking to accept these Terms, or otherwise
+                        accessing or using the Services, you confirm that you have read and agree to these Terms. If you
+                        accept these Terms on behalf of a company or other legal entity, you confirm that you have
+                        authority to bind that entity. If you do not agree, do not use the Services.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        The Services are provided for business use only. They are not intended for consumers or for
+                        personal, family, or household purposes, and you must be at least 18 years old and legally able
+                        to enter into contracts to use them.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        1. Definitions</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.1</strong> “Authorized Users” means your employees and contractors whom you allow to
+                        use the Services, each using their own login.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.2</strong> “Credits” means the units purchased under an Order Form or plan that are
+                        used up when TrueDial processes, enriches, verifies, or delivers a record.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.3</strong> “Data Protection Laws” means all laws that apply to the processing of
+                        personal data under these Terms anywhere in the world, including, where applicable, the EU
+                        General Data Protection Regulation (GDPR), the UK GDPR and Data Protection Act 2018, the
+                        California Consumer Privacy Act as amended by the CPRA and other U.S. state privacy laws,
+                        Canada’s PIPEDA, Australia’s Privacy Act 1988, Singapore’s PDPA, Brazil’s LGPD, and India’s
+                        Digital Personal Data Protection Act, 2023.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.4</strong> “Deliverables” means the enriched and verified records TrueDial returns to
+                        you through the Services, including Verified Dials.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.5</strong> “Order Form” means an ordering document, quote, or online checkout that
+                        references these Terms and sets out the Services, Fees, Credits, and Subscription Term.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.6</strong> “Prohibited Data” means government identification numbers, financial
+                        account or payment card numbers, health or medical information, biometric data, full dates of
+                        birth, passwords or security answers, special category or sensitive personal data under Data
+                        Protection Laws, and any data about individuals under 18.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.7</strong> “Services” means the TrueDial website, platform, APIs, integrations, and
+                        related services, including list enrichment, phone verification, and delivery of Deliverables.
+                    </p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.8</strong> “Submitted Data” means the data you upload, connect, or otherwise submit to
+                        the Services, such as prospect lists, CSV files, or CRM records.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.9</strong> “Subscription Term” means the period during which you are entitled to use
+                        the paid Services, as set out in your Order Form or plan.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.10</strong> “Third-Party Platforms” means tools, websites, and services not provided
+                        by TrueDial, including CRMs, dialers, sales engagement platforms, data providers, and
+                        professional networking sites.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.11</strong> “TrueDial Data” means any data TrueDial obtains, licenses, or generates
+                        from any source other than you, including phone numbers, verification results, confidence
+                        ratings, and routing labels such as High intent, Low intent, and Bad data.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>1.12</strong> “Verified Dial” means a phone number that TrueDial has run through its
+                        verification process, which may include carrier and line checks, identity matching against
+                        publicly available profile information, and human review.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        2. Using the website</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>2.1 Website licence.</strong> Subject to these Terms, TrueDial grants you a limited,
+                        non-exclusive, non-transferable, revocable licence to access and view the public TrueDial
+                        website for the purpose of learning about and buying the Services.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>2.2 Acceptable use of the website.</strong> You will not (a) use the website for any
+                        unlawful purpose; (b) upload or transmit viruses, malware, or other harmful code; (c) interfere
+                        with, overload, or disrupt the website or its servers; (d) attempt to gain unauthorised access
+                        to any part of the website or its systems; (e) scrape, crawl, or harvest content or data from
+                        the website by automated means without our written permission; or (f) copy, frame, or republish
+                        website content except as allowed by law.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>2.3 Electronic communications.</strong> By using the Services or contacting us, you
+                        consent to receive communications from TrueDial electronically, including by email and through
+                        in-product notices. You agree that all agreements, notices, disclosures, and other
+                        communications we provide electronically satisfy any legal requirement that they be in writing.
+                        You can opt out of marketing emails at any time using the unsubscribe link, but we will still
+                        send service and account messages.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>2.4 Cookies and usage data.</strong> The website and Services use cookies, pixels, and
+                        similar technologies to operate, secure, and improve them and to understand how they are used.
+                        Where the law requires it, including in the European Economic Area and the United Kingdom, we
+                        ask for your consent before using non-essential cookies. Details are in our Privacy Policy and
+                        Cookie Policy, published on TrueDial’s website.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>2.5 Third-party links.</strong> The website may link to third-party websites or content.
+                        TrueDial does not control them and is not responsible for their content, policies, or practices.
+                        Your use of them is at your own risk and subject to their terms.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        3. The Services</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.1 Access.</strong> Subject to these Terms and payment of Fees, TrueDial grants you a
+                        limited, non-exclusive, non-transferable, non-sublicensable right during the Subscription Term
+                        to use the Services and Deliverables for your internal sales and business-development purposes,
+                        within the limits of your plan or Order Form.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.2 How verification works.</strong> TrueDial’s verification process may include (a)
+                        combining results from multiple data providers; (b) carrier and line-type checks to confirm a
+                        number appears active; (c) matching a number to a person’s current role using publicly available
+                        profile information; and (d) review by a member of TrueDial’s team. The checks applied may vary
+                        by record, country, and plan.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.3 No guarantee of accuracy.</strong> Contact data changes constantly. People change
+                        jobs and numbers are reassigned. Verification reduces bad data but cannot eliminate it. TrueDial
+                        does not guarantee that any Verified Dial will connect, reach a particular person, or produce
+                        any business result. If a delivered number is confirmed invalid within 7 days of delivery, you
+                        may report it and TrueDial will return the Credit used for that record.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.4 Accounts and security.</strong> You are responsible for your Authorized Users and
+                        for all activity under your account. You must keep login details confidential, use strong
+                        passwords, not share accounts, and remove access for departing users within 24 hours. You must
+                        notify TrueDial at the security contact email published on TrueDial’s website within 72 hours of
+                        any suspected unauthorised access to your account.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.5 Changes to the Services.</strong> TrueDial may update and improve the Services.
+                        TrueDial will not materially reduce the core functionality of the paid Services during your
+                        current Subscription Term.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.6 Third-Party Platforms.</strong> The Services may connect to Third-Party Platforms.
+                        TrueDial does not control them and is not responsible for their availability, accuracy, or
+                        changes. Your use of any Third-Party Platform is governed by that platform’s own terms, and you
+                        are solely responsible for complying with them, including the terms of any professional
+                        networking site from which you build prospect lists.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.7 Beta features.</strong> Features marked beta, pilot, preview, or early access are
+                        provided “as is” for evaluation, may change or be withdrawn at any time, and carry no warranty,
+                        support, or service-level commitment.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.8 Not a telephony provider.</strong> TrueDial supplies data. It does not place, route,
+                        record, or carry calls or messages. All calls, texts, and emails are made by you using your own
+                        tools, and you are the caller or sender for all legal purposes.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>3.9 Support and availability.</strong> TrueDial provides support by email during
+                        business hours and uses commercially reasonable efforts to keep the Services available. Planned
+                        maintenance will be announced in advance where practical. Any specific service-level commitment
+                        applies only if stated in your Order Form.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        4. Your responsibilities and compliance</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.1 Lawful outreach worldwide.</strong> You are solely responsible for how you use
+                        Deliverables and for complying with all laws that apply to your outreach in every country where
+                        you or your prospects are located. These may include:</p>
+                    <ul
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B;padding-left:24px;display:flex;flex-direction:column;gap:8px">
+                        <li><strong>United States:</strong> the Telephone Consumer Protection Act (TCPA), the
+                            Telemarketing Sales Rule, the National Do Not Call Registry and state Do-Not-Call and
+                            telemarketing laws, and the CAN-SPAM Act.</li>
+                        <li><strong>Canada:</strong> the National Do Not Call List (DNCL), Unsolicited
+                            Telecommunications Rules, and Canada’s Anti-Spam Legislation (CASL).</li>
+                        <li><strong>United Kingdom:</strong> the Privacy and Electronic Communications Regulations
+                            (PECR) and the Telephone Preference Service (TPS) and Corporate Telephone Preference Service
+                            (CTPS).</li>
+                        <li><strong>European Union and EEA:</strong> the GDPR, the ePrivacy Directive and national rules
+                            implementing it, and national do-not-call or opt-out registers such as Bloctel (France) and
+                            the Robinson lists.</li>
+                        <li><strong>Australia:</strong> the Do Not Call Register Act 2006, the Spam Act 2003, and the
+                            Privacy Act 1988.</li>
+                        <li><strong>India:</strong> the Telecom Regulatory Authority of India (TRAI) commercial
+                            communications rules and National Customer Preference Register (NCPR), and the Digital
+                            Personal Data Protection Act, 2023.</li>
+                        <li><strong>Everywhere else:</strong> all equivalent local laws on marketing calls, messages,
+                            call recording, and personal data.</li>
+                    </ul>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.2 Do-Not-Call screening.</strong> Unless your Order Form states that TrueDial provides
+                        Do-Not-Call screening, you are responsible for screening numbers against all applicable
+                        Do-Not-Call registries and your own internal suppression lists before calling. Any screening
+                        TrueDial provides is an aid only and does not transfer your legal obligations to TrueDial.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.3 Lawful basis and transparency.</strong> Where Data Protection Laws require it, you
+                        are responsible for having a lawful basis (such as legitimate interests or consent) for
+                        contacting each prospect, for giving any required privacy notices, and for honouring objections
+                        and opt-outs promptly.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.4 Submitted Data.</strong> You represent that (a) you have all rights and permissions
+                        needed to submit Submitted Data and to let TrueDial process it; (b) Submitted Data was collected
+                        lawfully, including in compliance with the terms of any Third-Party Platform it came from; and
+                        (c) you will not submit Prohibited Data. If Prohibited Data is submitted, you will tell TrueDial
+                        so it can be deleted.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.5 Individual rights.</strong> If an individual asks you to stop contacting them or to
+                        delete their data, you will honour that request and, where it relates to Deliverables, let
+                        TrueDial know so TrueDial can suppress that record for you.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>4.6 Security of Deliverables.</strong> You will protect Deliverables with reasonable
+                        administrative, technical, and physical safeguards, including access controls and encryption in
+                        transit, and limit access to people who need it.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        5. Data protection and privacy</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.1 Privacy Policy.</strong> TrueDial’s Privacy Policy, published on TrueDial’s website,
+                        explains how TrueDial collects and uses personal data, including website visitor data and
+                        TrueDial Data, and how individuals can access, correct, delete, or opt out of their data.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.2 Data Processing Addendum.</strong> TrueDial’s processing of personal data in
+                        Submitted Data on your behalf is governed by TrueDial’s Data Processing Addendum (“DPA”),
+                        published on TrueDial’s website, which forms part of these Terms.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.3 Roles.</strong> For Submitted Data, you are the controller (or business) and
+                        TrueDial is a processor (or service provider) acting on your instructions. For TrueDial Data,
+                        TrueDial acts as an independent controller and is responsible for having a lawful basis to
+                        collect and supply it.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.4 International transfers.</strong> TrueDial and its subprocessors may process
+                        personal data in India and in other countries. Where Data Protection Laws restrict transfers of
+                        personal data, TrueDial will use an appropriate safeguard, such as the European Commission’s
+                        Standard Contractual Clauses, the UK International Data Transfer Addendum, or another lawful
+                        mechanism, as set out in the DPA.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.5 Security.</strong> TrueDial maintains reasonable administrative, technical, and
+                        physical safeguards appropriate to the data it handles, including encryption in transit, access
+                        controls, logging, and staff confidentiality obligations. TrueDial’s human reviewers access
+                        personal data only as needed to verify records.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.6 Subprocessors.</strong> TrueDial uses third-party subprocessors, such as hosting
+                        providers and data providers. The current list is published on TrueDial’s website or available
+                        on request, and TrueDial will give notice of new subprocessors as described in the DPA.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.7 Breach notice.</strong> TrueDial will notify you without undue delay, and in any
+                        event within 72 hours, after becoming aware of a security breach affecting your Submitted Data.
+                    </p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>5.8</strong> U.S. state privacy laws. Where TrueDial acts as your service provider or
+                        processor, it will not sell or share your Submitted Data, retain, use, or disclose it outside
+                        the direct business relationship with you, or combine it with other data except as permitted by
+                        law.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        6. Ownership and licences</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>6.1 Your data.</strong> You own your Submitted Data. You grant TrueDial a worldwide,
+                        non-exclusive licence to host, copy, and process Submitted Data only to provide, secure, and
+                        support the Services.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>6.2 TrueDial’s property.</strong> TrueDial owns the Services, the website and its
+                        content, its software, trademarks, verification methods, scoring models, and TrueDial Data,
+                        together with all improvements and all related intellectual property rights worldwide. Nothing
+                        in these Terms transfers ownership of any of these to you.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>6.3 Use of Deliverables.</strong> During the Subscription Term, you may use Deliverables
+                        for your own internal sales outreach. After the Subscription Term ends, you may keep and
+                        continue using Deliverables that were delivered during the Subscription Term for your own
+                        internal sales outreach, subject to Section 7 and applicable law.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>6.4 Aggregated data.</strong> TrueDial may use aggregated, de-identified data derived
+                        from use of the Services, which does not identify you or any individual, to operate, measure,
+                        and improve the Services.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>6.5 Feedback.</strong> If you give TrueDial suggestions or feedback, TrueDial may use it
+                        freely and without obligation to you.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        7. Restrictions</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        You will not, and will not allow anyone else to:</p>
+                    <ol
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B;padding-left:28px;display:flex;flex-direction:column;gap:8px">
+                        <li>resell, sublicense, publish, or share the Services or Deliverables with any third party,
+                            except your own contractors working on your behalf;</li>
+                        <li>use Deliverables to build or sell a competing contact database or data product;</li>
+                        <li>scrape, bulk-extract, or systematically download data from the Services beyond normal use;
+                        </li>
+                        <li>reverse engineer, decompile, or copy the Services or TrueDial’s verification methods, except
+                            where the law expressly allows it;</li>
+                        <li>use the Services or Deliverables to train machine-learning models that replicate TrueDial’s
+                            Services;</li>
+                        <li>use Deliverables to decide anyone’s eligibility for credit, insurance, housing, or
+                            employment, or as a consumer report under the U.S. Fair Credit Reporting Act;</li>
+                        <li>use the Services for harassment, stalking, fraud, spam, discrimination, or any unlawful
+                            purpose;</li>
+                        <li>use the Services to contact individuals in their personal capacity for consumer marketing
+                            where that is prohibited by law;</li>
+                        <li>exceed the usage limits of your plan or Order Form; or</li>
+                        <li>access the Services if you are a competitor of TrueDial, or to benchmark or build a
+                            competing product.</li>
+                    </ol>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        8. Fees, Credits, and payment</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.1 Fees.</strong> You will pay the Fees in your plan or Order Form. Unless stated
+                        otherwise, Fees are billed in advance, charged to your payment method on file or invoiced, and
+                        due within 30 days of invoice. All Fees are stated in U.S. dollars unless your Order Form states
+                        another currency.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.2 Taxes.</strong> Fees exclude taxes. You are responsible for all sales, use, value
+                        added, goods and services, withholding, and similar taxes, other than taxes on TrueDial’s
+                        income. If you are required by law to withhold tax, you will gross up your payment so TrueDial
+                        receives the full amount invoiced.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.3 Credits.</strong> Credits are used as described in your plan or Order Form. Unless
+                        stated otherwise, monthly plan Credits reset each month and do not roll over; separately
+                        purchased Credit packs remain valid while you have an active subscription; and Credits have no
+                        cash value and cannot be transferred or resold. Unused Credits are forfeited when the
+                        subscription ends, unless it ends because of TrueDial’s uncured material breach.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.4 Refunds.</strong> Except as stated in Section 3.3, Section 11.2, or required by law,
+                        Fees are non-refundable.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.5 Late payment.</strong> If undisputed amounts are more than 15 days overdue after
+                        notice, TrueDial may suspend the Services until payment is made. Overdue amounts may accrue
+                        interest at 1% per month or the maximum allowed by law, if lower.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.6 Price changes.</strong> TrueDial may change Fees for a renewal term by giving at
+                        least 30 days’ written notice before the renewal. Fees will not change during your current
+                        Subscription Term.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>8.7 Pilots and trials.</strong> Pilot or trial terms, including any results-based
+                        commitment, apply only as written in your Order Form.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        9. Term and termination</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>9.1 Term.</strong> These Terms apply from the moment you first access the Services and
+                        continue while you use them. Unless your plan or Order Form says otherwise, each Subscription
+                        Term renews automatically for the same length unless either Party gives notice of non-renewal at
+                        least 30 days before the end of the current term. Monthly plans can be cancelled at any time and
+                        end at the close of the current billing month.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>9.2 Termination for cause.</strong> Either Party may terminate if the other materially
+                        breaches these Terms and does not fix the breach within 30 days of written notice (10 days for
+                        non-payment). TrueDial may suspend or terminate access immediately if you breach Section 4 or
+                        Section 7, or if required by law or a regulator.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>9.3 Effect of termination.</strong> When these Terms end, your access to the Services
+                        stops, amounts already owed remain payable, and Section 6.3 governs Deliverables. On request
+                        made within 30 days, TrueDial will return a copy of your Submitted Data in a standard format,
+                        and then delete it within a reasonable period, except where retention is required by law.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>9.4 Survival.</strong> Sections 1, 4, 5, 6, 7, 8, 9.3, 10, 11, 12, 13, 14, and 15, and
+                        any other terms that by their nature should survive, survive the end of these Terms.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        10. Confidentiality</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        Each Party will use the other’s non-public information only to perform these Terms, protect it
+                        with at least reasonable care, and share it only with people who need to know it and are bound
+                        by similar obligations. This does not cover information that is public, already known,
+                        independently developed, or lawfully received from someone else. If disclosure is required by
+                        law, the disclosing Party will give notice where allowed and limit disclosure to what is
+                        required. These obligations last 3 years after disclosure, and indefinitely for trade secrets.
+                    </p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        11. Warranties and disclaimers</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>11.1 Mutual warranties.</strong> Each Party warrants that it has the authority to enter
+                        into these Terms.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>11.2 TrueDial warranty.</strong> TrueDial warrants that the paid Services will perform
+                        materially as described in its documentation. If they do not, your remedy is for TrueDial to fix
+                        the issue or, if it cannot, to refund prepaid Fees for the affected Services.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>11.3 Disclaimer.</strong> EXCEPT AS STATED ABOVE AND TO THE FULLEST EXTENT PERMITTED BY
+                        LAW, THE WEBSITE, SERVICES, TRUEDIAL DATA, AND DELIVERABLES ARE PROVIDED “AS IS” AND “AS
+                        AVAILABLE”. TRUEDIAL DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+                        MERCHANTABILITY, SATISFACTORY QUALITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
+                        ACCURACY OR COMPLETENESS OF DATA. TRUEDIAL DOES NOT WARRANT THAT THE SERVICES WILL BE
+                        UNINTERRUPTED OR ERROR-FREE, DOES NOT WARRANT ANY PARTICULAR CONNECT RATE, CONVERSATION VOLUME,
+                        OR BUSINESS OUTCOME, AND DOES NOT ADVISE ON WHAT THE LAW REQUIRES OF YOU.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        12. Indemnification</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>12.1 By TrueDial.</strong> TrueDial will defend you against third-party claims that the
+                        Services infringe that third party’s intellectual property rights, and pay resulting damages or
+                        approved settlements. This does not apply to claims caused by Submitted Data, your
+                        modifications, combinations with items not provided by TrueDial, or use in breach of these
+                        Terms. If such a claim arises, TrueDial may modify the Services, obtain a licence, or end the
+                        affected Services and refund unused prepaid Fees.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>12.2 By you.</strong> You will defend TrueDial, its affiliates, and their officers,
+                        employees, and data providers against third-party claims, fines, and regulatory actions arising
+                        from (a) Submitted Data; (b) your outreach, including calls, texts, and emails made using
+                        Deliverables; or (c) your breach of these Terms or applicable law, including telemarketing,
+                        Do-Not-Call, anti-spam, and Data Protection Laws, and pay resulting damages, fines, or approved
+                        settlements.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>12.3 Process.</strong> The Party seeking protection must promptly notify the other, let
+                        it control the defence, and reasonably cooperate. No settlement may admit fault for, or impose
+                        obligations on, the protected Party without its consent.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        13. Limitation of liability</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>13.1</strong> TO THE FULLEST EXTENT PERMITTED BY LAW, NEITHER PARTY IS LIABLE FOR
+                        INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR FOR LOST PROFITS,
+                        REVENUE, GOODWILL, OR DATA, EVEN IF ADVISED OF THE POSSIBILITY.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>13.2</strong> EACH PARTY’S TOTAL LIABILITY UNDER THESE TERMS IS LIMITED TO THE FEES PAID
+                        OR PAYABLE BY YOU IN THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM. FOR USE OF THE
+                        WEBSITE OR FREE SERVICES, TRUEDIAL’S TOTAL LIABILITY IS LIMITED TO USD 100.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>13.3</strong> These limits do not apply to your payment obligations, either Party’s
+                        indemnity obligations, a breach of Section 7 (Restrictions) or Section 10 (Confidentiality), or
+                        liability that cannot be limited by law, such as liability for fraud, gross negligence, wilful
+                        misconduct, or death or personal injury caused by negligence.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        14. Governing law and disputes</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.1 Governing law.</strong> These Terms are governed by the laws of Singapore, without
+                        regard to conflict-of-laws rules. The United Nations Convention on Contracts for the
+                        International Sale of Goods does not apply.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.2 Negotiation first.</strong> The Parties will first try to resolve any dispute
+                        through good-faith discussion between senior representatives for 30 days after written notice of
+                        the dispute.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.3 Arbitration.</strong> Any dispute that is not resolved will be finally settled by
+                        binding arbitration administered by the Singapore International Arbitration Centre (SIAC) under
+                        its Arbitration Rules in force at the time, before a sole arbitrator. The seat of arbitration is
+                        Singapore, the language is English, and the award is final and enforceable in any court with
+                        jurisdiction, including under the New York Convention.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.4 Injunctive relief.</strong> Either Party may seek urgent injunctive or other
+                        interim relief from any competent court at any time to protect its intellectual property,
+                        Confidential Information, or data.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.5 Class action waiver.</strong> Disputes will be resolved on an individual basis
+                        only, and not as a class, consolidated, or representative action, to the extent permitted by
+                        law.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>14.6 Mandatory local law.</strong> Nothing in these Terms removes any rights you have
+                        under mandatory laws of your country that cannot be excluded by contract.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        15. General</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.1 Entire agreement.</strong> These Terms, your Order Forms, the DPA, and the policies
+                        referenced in them are the entire agreement between the Parties and replace any earlier
+                        discussions. Terms in your purchase order, vendor portal, or procurement documents do not apply
+                        unless both Parties sign them.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.2 Order of precedence.</strong> If documents conflict: the DPA controls on data
+                        protection; then a signed Order Form controls on commercial terms; then these Terms.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.3 Changes to these Terms.</strong> TrueDial may update these Terms by posting a new
+                        version on its website and notifying you by email or in the product. Changes that materially
+                        reduce your rights take effect at your next renewal. Signed Order Forms can only be changed in
+                        writing signed by both Parties.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.4 Assignment.</strong> Neither Party may assign these Terms without the other’s
+                        consent, except to a successor in a merger, acquisition, or sale of substantially all related
+                        assets, provided the successor is not a competitor of the other Party.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.5 Force majeure.</strong> Neither Party is liable for delays caused by events beyond
+                        its reasonable control, including natural disasters, pandemics, war, terrorism, government
+                        action, internet or cloud outages, cyberattacks, or failures of data providers, other than
+                        payment obligations.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.6 Export controls and sanctions.</strong> You will comply with all applicable export
+                        control and economic sanctions laws, including those of the United States, the European Union,
+                        the United Kingdom, the United Nations, and India. You confirm that you are not located in, or
+                        owned or controlled by anyone located in, a comprehensively sanctioned country or region, and
+                        that you are not on any restricted-party list.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.7 Anti-bribery.</strong> Each Party will comply with applicable anti-bribery and
+                        anti-corruption laws, including the U.S. Foreign Corrupt Practices Act, the UK Bribery Act 2010,
+                        and India’s Prevention of Corruption Act, 1988.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.8 Publicity.</strong> TrueDial may list your name and logo as a customer unless you
+                        opt out in writing. Case studies, quotes, and testimonials require your prior written approval.
+                    </p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.9 Notices.</strong> Notices to you will be sent to the email address on your account
+                        or Order Form. Notices to TrueDial must be sent to the legal contact email published on
+                        TrueDial’s website. Notices are effective when received.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.10 Independent parties.</strong> The Parties are independent contractors. Nothing in
+                        these Terms creates a partnership, agency, joint venture, or employment relationship.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.11 Language.</strong> These Terms are written in English. Any translation is for
+                        convenience only, and the English version controls if there is a conflict.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.12 Severability and waiver.</strong> If any part of these Terms is unenforceable, it
+                        will be limited to the minimum extent necessary and the rest remains in effect. Failure to
+                        enforce a term is not a waiver of it.</p>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        <strong>15.13 Third-party rights.</strong> No one other than the Parties has any right to
+                        enforce these Terms, except that TrueDial’s affiliates and data providers may rely on Section
+                        12.2.</p>
+                </section>
+                <section style="display:flex;flex-direction:column;gap:16px">
+                    <h2
+                        style="margin:0;font-family:var(--font-hero);color:#000A1B;font-weight:600;letter-spacing:-0.02em;font-size:28px;line-height:1.2">
+                        16. Contact us</h2>
+                    <p
+                        style="margin:0;font-family:'Untitled Serif',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6;color:#000A1B">
+                        If you have questions about these Terms, contact TrueDial using the legal contact email
+                        published on TrueDial’s website.</p>
+                </section>
+            </div>
+        </main>
+
+        <footer class="site-foot">
+            <div class="site-foot__cta">
+                <h2 class="site-foot__t">Turn Every Dial Into a Real<br>Conversation with TrueDial</h2><a
+                    class="site-foot__btn" href="DemoPage.html">Request a demo</a>
+            </div>
+            <div class="site-foot__bottom"><span class="ds-wordmark"
+                    style="font-size:44px;background:linear-gradient(90deg,#2FF59B 0%,#8CF77A 50%,#DCFF55 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#2FF59B;display:inline-block">TrueDial</span>
+                <div class="site-foot__legal"><span class="site-foot__tm">TrueDial<sup>TM</sup></span><a
+                        href="TermsPage.html">Terms</a><a href="PrivacyPage.html">Privacy</a></div>
+            </div>
+        </footer>
+        <template id="__bundler_thumbnail" data-bg-color="#DDF5D2"><svg viewBox="0 0 1200 800"
+                xmlns="http://www.w3.org/2000/svg"><text x="600" y="440" text-anchor="middle" font-family="sans-serif"
+                    font-size="140" font-weight="600" fill="#111111">TrueDial</text></svg></template>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+renderVals(){return {};}
+}
+</script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+:root{
+/* Greens — brand */
+--green-500:#65C079;--teal-800:#2D5E51;--sage-300:#B0CD9B;--leaf-200:#C2DFAF;--sage-node:#B5D0A0;--mint-100:#E1F4D4;--mint-50:#EEF9E6;--call-green:#CBECB5;
+/* Neutrals */
+--black:#000000;--ink:#081220;--nav-text:#181818;--forest-950:#1B2416;--grey-100:#EFEFF0;--grey-300:#C4C4C4;--grey-500:#929292;--footer-link:#808080;--white:#FFFFFF;
+/* Illustration accents — never for UI chrome */
+--accent-blue:#1F4CE5;--accent-plum:#5D4556;--danger:#C74741;
+/* Gradients */
+--grad-hero:linear-gradient(90deg,#BDDBA9 45%,#89C098 62%,#54A084 78%,#336D5D); /* @kind other */
+--grad-logo:linear-gradient(135deg,#80CE76,#53A06C); /* @kind other */
+--grad-schedule:linear-gradient(90deg,#E4F8AB,#A4DDB1); /* @kind other */
+--glow-forest:radial-gradient(60% 55% at 50% 45%,rgba(101,192,121,.28),rgba(101,192,121,0) 70%); /* @kind other */
+/* Semantic — surfaces */
+--bg-page:var(--white);--surface-card:var(--grey-100);--surface-section-grey:var(--grey-100);--surface-section-sage:var(--sage-300);--surface-section-dark:var(--forest-950);--surface-inverse:var(--black);
+--surface-dark:var(--teal-800);--surface-brand:var(--green-500);--surface-mint:var(--mint-100);--surface-tint:var(--mint-50);--surface-hero:var(--leaf-200);
+/* Semantic — text */
+--text-primary:var(--black);--text-heading:var(--ink);--text-nav:var(--nav-text);--text-muted:var(--grey-500);--text-footer:var(--footer-link);--text-on-dark:var(--white);
+/* Semantic — lines & actions */
+--border-default:var(--grey-300);--border-strong:var(--black);--border-pill:var(--sage-300);
+--action-primary-bg:var(--black);--action-primary-fg:var(--white);--action-primary-hover:var(--teal-800);
+--focus-ring:var(--green-500);--status-danger:var(--danger);--status-success:var(--green-500);
+--dot-active:var(--teal-800);--dot-inactive:var(--mint-100);
+}

@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Global responsive layer
+   Loaded after every component stylesheet (see main.jsx) so it can refine
+   layouts at tablet / mobile breakpoints.
+   Breakpoints: 1200 (small desktop) · 1024 (tablet) · 767 (mobile) · 480 (small mobile)
+   ========================================================================== */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* ---------- Small desktop ---------- */
+@media (max-width: 1200px) {
+  .bento {
+    grid-template-rows: repeat(4, minmax(260px, auto));
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  /* 3-up card grids become 2-up, last orphan card spans full width */
+  .oc-grid,
+  .ben__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oc-grid > :last-child:nth-child(odd),
+  .ben__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .oc-sec,
+  .ben,
+  .integrations-sec,
+  .faq {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .dap-iframe {
+    height: clamp(520px, 62vw, 760px);
+  }
+
+  .dp-hero {
+    padding: 56px 0 96px;
+  }
+
+  .dp-demo-card {
+    margin-left: 0;
+    width: 100%;
+    max-width: 560px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  /* Fluid section headings */
+  .platform__title,
+  .oc-h2,
+  .integrations-h2,
+  .bento-h2,
+  .faq__title,
+  .ben__title,
+  .tools-sec h2,
+  .ds-h2 {
+    font-size: clamp(28px, 8vw, 40px) !important;
+    line-height: 1.12 !important;
+  }
+
+  .platform__title br,
+  .oc-h2 br,
+  .oc-lead br {
+    display: none;
+  }
+
+  .oc-grid,
+  .ben__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .oc-card {
+    min-height: 0;
+    padding: 32px 24px 24px;
+  }
+
+  .oc-card-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .oc-card-stat {
+    font-size: 34px;
+  }
+
+  .oc-head {
+    margin-bottom: 40px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 48px 0 64px;
+  }
+
+  .hero .hero__lead {
+    margin: 24px 0 24px;
+  }
+
+  .row-c {
+    flex-wrap: wrap;
+  }
+
+  /* Platform iframe: keep legible, let the user pan sideways */
+  .dap-box {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dap-iframe {
+    min-width: 820px;
+    height: 560px;
+  }
+
+  /* Bento grid stacks, each tile gets a sensible height */
+  .bento {
+    grid-template-rows: none;
+  }
+
+  .bento > * {
+    min-height: 220px;
+  }
+
+  /* Sticky CTA bar */
+  #sticky {
+    gap: 8px;
+  }
+
+  #sticky .ds-sticky__actions > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  #sticky .ds-sticky__actions {
+    gap: 6px;
+  }
+
+  #sticky .ds-btn {
+    padding: 0 10px;
+    gap: 6px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Demo form */
+  .dp-demo-card {
+    padding: 24px 20px;
+    max-width: 100%;
+  }
+
+  .dp-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* ----- Feature carousel: native stacked layout instead of scaled desktop art ----- */
+  .car__vp {
+    height: 640px;
+    aspect-ratio: auto;
+  }
+
+  .car__agent {
+    position: relative;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+    transform: none !important;
+    box-sizing: border-box;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .car__reps-img,
+  .car__verified-img,
+  .car__sched-img {
+    display: none;
+  }
+
+  .car__reps-text,
+  .car__verified-text,
+  .car__sched-text,
+  .car__reps-box,
+  .car__verified-box {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .car__h--reps,
+  .car__h--vd {
+    font-size: 26px;
+  }
+
+  .car__h--s40 {
+    font-size: 24px;
+    margin: 8px 0 14px;
+  }
+
+  .car__sched-panel {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .car__sched-pill {
+    font-size: 14px;
+  }
+
+  .car__sched-bubble {
+    font-size: 14px;
+  }
+
+  .car__cal-grid {
+    gap: 4px;
+  }
+
+  .car__cal-cell {
+    font-size: 12px;
+  }
+}
+
+/* ---------- Small mobile ---------- */
+@media (max-width: 480px) {
+  .hero__underline {
+    width: 60%;
+    right: 0;
+  }
+
+  .hero .ds-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+/* 
+  #sticky{
+    padding: 0 30px!important;
+  } */
+
+  #sticky .ds-btn {
+    font-size: 11px;
+  }
+
+  #sticky .ds-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .car__vp {
+    height: 680px;
+  }
+}

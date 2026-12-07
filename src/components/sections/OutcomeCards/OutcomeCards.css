@@ -1,0 +1,123 @@
+.oc-sec {
+  padding-top: 80px;
+  padding-bottom: 48px;
+}
+
+.oc-head {
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.oc-h2 {
+  margin: 0;
+  font-family: var(--font-hero);
+  color: #000A1B;
+  font-size: 48px;
+  line-height: 50px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.oc-lead {
+  margin: 0;
+  font-family: 'Untitled Sans', var(--font-text);
+  color: #000A1B;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.oc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.oc-card {
+  padding: 40px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 286px;
+}
+
+.oc-card-0 {
+  background: #DCF5D2;
+  color: #000A1B;
+}
+
+.oc-card-1 {
+  background: #3AC574;
+  color: #000A1B;
+}
+
+.oc-card-2 {
+  background: #0A6452;
+  color: #FFFFFF;
+}
+
+.oc-card-top-icon {
+  display: flex;
+  align-items: center;
+  margin-bottom: -12px;
+}
+
+.oc-card-icon {
+  display: block;
+  width: 65px;
+  height: 65px;
+}
+
+.oc-card-stat-wrap {
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.oc-card-stat {
+  font-size: 40px;
+  font-weight: 500;
+  font-family: PolySans, "Inter Tight", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+.oc-card-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+  font-family: 'PolySans', sans-serif;
+  color: inherit;
+}
+
+.oc-card-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  font-family: 'Untitled Serif', Georgia, serif;
+  color: inherit;
+  opacity: 0.9;
+}
+
+.oc-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.oc-btn {
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 6px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .oc-grid {
+    grid-template-columns: 1fr;
+  }
+}

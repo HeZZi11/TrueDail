@@ -1,0 +1,40 @@
+/* Global reset & typography for TrueDial */
+:root {
+  --bg-page: #FAF9F5;
+  --ink: #000A1B;
+  --font-text: "PolySans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hero: "PolySans", sans-serif;
+  --font-body: "PolySans", sans-serif;
+  --font-display: "PolySans", sans-serif;
+  --container: 1280px;
+  --gutter: 24px;
+  --container-pad: max(var(--gutter), calc((100% - var(--container)) / 2));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
